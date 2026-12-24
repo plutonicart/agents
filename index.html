@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ecf6ff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+  <title>cSTAR · Research &amp; Omics Agent R085</title>
+  <link rel="stylesheet" href="styles.css?v=085">
+  <script defer src="data.js?v=085"></script>
+  <script defer src="document-analysis-policy.js?v=085"></script>
+  <script defer src="search-policy.js?v=085"></script>
+  <script defer src="layout.js?v=085"></script>
+  <script defer src="demo-collections.js?v=085"></script>
+  <script defer src="pilot-search-policy.js?v=085"></script>
+  <script defer src="evidence-map.js?v=085"></script>
+  <script defer src="engine.js?v=085"></script>
+  <script defer src="reader.js?v=085"></script>
+  <script defer src="collection-view.js?v=085"></script>
+  <script defer src="saved-searches.js?v=085"></script>
+  <script defer src="omics-source-scope.js?v=085"></script>
+  <script defer src="source-settings.js?v=085"></script>
+  <script defer src="claude-connection-config.js?v=085"></script>
+  <script defer src="claude-connection.js?v=085"></script>
+  <script defer src="app.js?v=085"></script>
+  <script defer src="omics-data.js?v=085"></script>
+  <script defer src="omics-report-data.js?v=085"></script>
+  <script defer src="omics.js?v=085"></script>
+  <link rel="stylesheet" href="omics.css?v=085">
+<link rel="stylesheet" href="research.css?v=085">
+</head>
+<body>
+  <header class="topbar">
+    <div class="searches-toolbar" aria-label="Research and omics tools">
+      <div class="agent-nav">
+        <div class="agent-wordmark">
+          <button class="brand" id="home" title="Open research workspace">cSTAR</button>
+          <button class="back-workspace" id="back-workspace" hidden title="Back to research workspace" aria-label="Back to research workspace"><span aria-hidden="true">←</span> cSTAR</button>
+          <span class="agent-mark">cSTAR</span>
+        </div>
+        <div class="agent-switch" role="group" aria-label="Select research agent">
+          <button id="research-agent-mode" type="button" aria-pressed="true" aria-controls="app-workspace results-view"><span class="agent-back-arrow" aria-hidden="true" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg></span><span class="agent-mode-label">Research Agent</span></button>
+          <button id="omics-agent-mode" type="button" aria-pressed="false" aria-controls="omics-workspace omics-results-view"><span class="agent-back-arrow" aria-hidden="true" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 8H3M7 4 3 8l4 4"/></svg></span><span class="agent-mode-label">Omics Agent</span></button>
+        </div>
+      </div>
+      <span class="searches-divider" id="searches-divider" aria-hidden="true"></span>
+      <div class="toolbar-sections">
+      <nav id="slots" class="toolbar-module" aria-label="Saved searches">
+        <button id="slots-toggle" class="slots-toggle" type="button" aria-expanded="false" aria-controls="slots-popup"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 5 5"/></svg><span>Saved searches</span><span id="slots-count" class="slots-count"></span><svg class="toolbar-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7 L10 13 L16 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div id="slots-popup" class="slots-popup" role="region" aria-label="Saved searches and demo agent runs" hidden>
+          <div class="slots-summary" id="slots-summary" aria-live="polite"></div>
+          <div class="slots-list" id="slots-list"></div>
+        </div>
+      </nav>
+      <section class="files-panel files-toolbar" id="files-panel" aria-labelledby="files-heading">
+      <h1 class="sr-only" id="files-heading">Research files</h1><span class="sr-only" id="analysis-status" role="status">Saved cSTAR analysis · 3 PDFs</span>
+      <div class="file-actions toolbar-module toolbar-file-module">        
+<div id="files-chooser">        <button id="files-toggle" class="slots-toggle" type="button" aria-expanded="false" aria-controls="files-popup"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8l10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Loaded files</span><span id="files-count" class="slots-count"></span><svg class="toolbar-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7 L10 13 L16 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="files-popup" class="slots-popup" hidden><div class="slots-summary" id="files-summary"></div><div id="file-tray" class="file-tray slots-list"></div><div class="files-menu-footer"><button id="add-files" class="files-menu-add" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3.5v9M3.5 8h9"/></svg><span>Add files</span></button></div></div></div>        <div class="toolbar-action-module"><button class="primary action-button analyze demo-action" id="analyze" title="Demo: review the completed analysis or index PDF text locally"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 4 13 8-13 8z"/></svg><span class="button-label">Analyze</span></button></div>
+</div></section>
+      <nav id="omics-slots" class="toolbar-module" aria-label="Omics saved analyses" hidden>
+        <button id="omics-slots-toggle" class="slots-toggle" type="button" aria-expanded="false" aria-controls="omics-slots-popup"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 5 5"/></svg><span>Saved searches</span><span id="omics-slots-count" class="slots-count"></span><svg class="toolbar-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7 L10 13 L16 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div id="omics-slots-popup" class="slots-popup" role="region" aria-label="Saved omics analyses" hidden>
+          <div class="slots-summary" id="omics-slots-summary" aria-live="polite"></div>
+          <div class="slots-list" id="omics-slots-list"></div>
+        </div>
+      </nav>
+      <section class="files-panel files-toolbar" id="omics-files-panel" aria-labelledby="omics-files-heading" hidden>
+      <h1 class="sr-only" id="omics-files-heading">Omics files</h1><span class="sr-only" id="omics-analysis-status" role="status">Omics source documents · 3 PDFs</span>
+      <div class="file-actions toolbar-module toolbar-file-module">        
+<div id="omics-files-chooser">        <button id="omics-files-toggle" class="slots-toggle" type="button" aria-expanded="false" aria-controls="omics-files-popup"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 10 5-10 5L2 8l10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Loaded files</span><span id="omics-files-count" class="slots-count"></span><svg class="toolbar-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7 L10 13 L16 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="omics-files-popup" class="slots-popup" hidden><div class="slots-summary" id="omics-files-summary"></div><div id="omics-file-tray" class="file-tray slots-list"></div><div class="files-menu-footer"><button id="omics-add-files" class="files-menu-add" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 3.5v9M3.5 8h9"/></svg><span>Add files</span></button></div></div></div>        <div class="toolbar-action-module"><button class="primary action-button analyze demo-action" id="omics-analyze" title="Review the curated omics analysis or index separately added materials"><svg class="toolbar-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 4 13 8-13 8z"/></svg><span class="button-label">Analyze</span></button></div>
+</div></section>
+      <div class="token-toolbar-section toolbar-module"><button id="token-usage" class="token-usage" type="button" aria-label="Demonstration token usage; open usage details" title="Illustrative token usage · click for details">
+        <span class="token-track" id="token-track" style="--token-progress:48.6%" aria-hidden="true"><span class="token-amount" id="token-percent">49%</span></span>
+      </button>
+      <button id="claude-profile" class="claude-profile" type="button" data-connection-status="disconnected" data-account-status="signed-out" aria-label="Claude account: Not signed in; Agent connection: Not connected" title="Claude account · Not signed in; agent · Not connected" aria-haspopup="dialog" aria-controls="claude-connection-dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9" r="2.65"/><path d="M6.2 18.9v-.9a5.8 5.8 0 0 1 11.6 0v.9"/></svg>
+        <span class="claude-profile-indicator" aria-hidden="true"></span>
+      </button></div>
+      </div>
+    </div>
+  </header>
+  <div class="app-workspace" id="app-workspace">
+    <div class="workspace-layout" id="workspace-layout">
+      <aside class="selection-sidebar selection-sidebar-steps" id="selection-sidebar-steps" aria-label="Selected steps">
+      <div class="selection-sidebar-heading">
+        <button class="sidebar-toggle" data-toggle-sidebar="steps" aria-expanded="true" aria-controls="selection-body-steps" aria-label="Collapse selected steps column"><svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></button>
+        <h2>Selected steps</h2><span class="selection-count" id="selection-count-steps">0</span>
+      </div>
+      <div class="selection-sidebar-body" id="selection-body-steps">
+        <div class="selection-root"><span class="selection-root-icon" aria-hidden="true">≡</span><div><strong>Research workflow</strong><span>Added to the search query</span></div></div>
+        <div class="selection-tree scroll-area" id="selection-tree-steps" tabindex="0" aria-label="Selected research steps"></div>
+      </div>
+      <button class="sidebar-expand" data-toggle-sidebar="steps" aria-expanded="false" aria-controls="selection-body-steps" aria-label="Expand selected steps column" hidden><span class="sidebar-expand-arrow"><svg class="sidebar-chevron points-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></span><span class="sidebar-expand-title">Selected steps</span><span class="selection-count" id="selection-rail-count-steps">0</span></button>
+    </aside>
+      <div class="layout-splitter splitter-vertical" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize selected steps column" aria-controls="selection-sidebar-steps workspace" title="Drag to resize · double-click to reset"></div>
+      <main id="workspace">
+        <div class="middle" id="middle">
+      <section class="panel workflow-panel" id="workflow-panel" aria-labelledby="workflow-heading">
+        <div class="panel-heading"><h2 id="workflow-heading">Research workflow</h2><div class="lab-heading"><span id="workflow-count"></span><button class="header-button" id="paths">Evidence map</button></div></div>
+        <div id="workflow" class="scroll-area workflow" tabindex="0" aria-label="Research workflow cards"></div>
+      </section>
+      <div class="layout-splitter splitter-vertical" data-resize="workflow" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize research workflow and objects panels" aria-controls="workflow-panel objects-panel" title="Drag to resize · double-click to reset"></div>
+      <section class="panel objects-panel" id="objects-panel" aria-labelledby="objects-heading">
+        <div class="panel-heading"><h2 id="objects-heading">Objects, data &amp; formulas</h2><div class="objects-heading-actions"><span id="objects-count"></span><button class="header-button" id="catalog">Index</button><select id="kind-filter" aria-label="Object type"><option value="">All types</option></select></div></div>
+        <div id="objects" class="object-sections scroll-area" tabindex="0" aria-label="Scientific object categories"></div>
+      </section>
+    </div>
+      </main>
+      <div class="layout-splitter splitter-vertical" data-resize="right" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize selected objects column" aria-controls="workspace selection-sidebar-objects" title="Drag to resize · double-click to reset"></div>
+      <aside class="selection-sidebar selection-sidebar-objects" id="selection-sidebar-objects" aria-label="Selected objects">
+      <div class="selection-sidebar-heading">
+        <button class="sidebar-toggle" data-toggle-sidebar="objects" aria-expanded="true" aria-controls="selection-body-objects" aria-label="Collapse selected objects column"><svg class="sidebar-chevron points-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></button>
+        <h2>Selected objects</h2><span class="selection-count" id="selection-count-objects">0</span>
+      </div>
+      <div class="selection-sidebar-body" id="selection-body-objects">
+        <div class="selection-root"><span class="selection-root-icon" aria-hidden="true">◇</span><div><strong>Scientific objects</strong><span>Added to the search query</span></div></div>
+        <div class="selection-tree scroll-area" id="selection-tree-objects" tabindex="0" aria-label="Selected scientific objects"></div>
+      </div>
+      <button class="sidebar-expand" data-toggle-sidebar="objects" aria-expanded="false" aria-controls="selection-body-objects" aria-label="Expand selected objects column" hidden><span class="sidebar-expand-arrow"><svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></span><span class="sidebar-expand-title">Selected objects</span><span class="selection-count" id="selection-rail-count-objects">0</span></button>
+    </aside>
+    </div>
+    <div class="layout-splitter splitter-horizontal" data-resize="query" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize search query panel" aria-controls="middle query-panel" title="Drag to resize · double-click to reset"></div>
+    <section class="panel query-panel" id="query-panel" aria-labelledby="query-heading">
+      <div class="panel-heading"><h2 id="query-heading">Search query</h2><div class="query-heading-actions"><button id="research-source-scope-button" class="header-button" type="button" aria-haspopup="dialog" aria-controls="data-sources-dialog" title="Configure data sources"><span class="omics-source-button-label">Data sources</span><span id="research-source-scope-label" class="omics-source-mode">Auto</span></button><button id="edit-prompt" class="header-button"><span class="edit-prompt-icon" aria-hidden="true">✎</span><span class="edit-prompt-label">Edit prompt</span></button></div></div>
+      <div class="query-content">
+        <div class="tags-line"><div id="tags" class="tags" aria-label="Selected query cards"></div><button id="clear-tags" class="text-button small">Clear</button></div>
+        <div class="query-input-row"><label class="sr-only" for="prompt">Search prompt</label><textarea id="prompt" rows="2" readonly></textarea><button id="find-studies" class="primary action-button demo-action" title="Demo version: explore the preloaded research collections"><span class="button-label">Find studies</span><span aria-hidden="true">→</span></button></div>
+        <div id="edit-actions" class="edit-actions" hidden><span>Changes apply to this query. Selected cards stay attached.</span><button id="cancel-edit" class="secondary">Cancel</button><button id="save-edit" class="primary compact">Save prompt</button></div>
+      </div>
+    </section>
+  </div>
+  <main id="results-view" hidden></main>
+  <main id="omics-workspace" hidden aria-label="Omics Agent workspace">
+    <div class="workspace-layout steps-collapsed objects-collapsed" id="omics-workspace-layout">
+      <aside class="selection-sidebar selection-sidebar-steps collapsed" id="omics-selection-sidebar-steps" aria-label="Selected steps">
+      <div class="selection-sidebar-heading" hidden>
+        <button class="sidebar-toggle" data-omics-toggle-sidebar="steps" aria-expanded="false" aria-controls="omics-selection-body-steps" aria-label="Collapse selected steps column"><svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></button>
+        <h2>Selected steps</h2><span class="selection-count" id="omics-selection-count-steps">0</span>
+      </div>
+      <div class="selection-sidebar-body" hidden id="omics-selection-body-steps">
+        <div class="selection-root"><span class="selection-root-icon" aria-hidden="true">≡</span><div><strong>Omics workflow</strong><span>Added to the search query</span></div></div>
+        <div class="selection-tree scroll-area" id="omics-selection-tree-steps" tabindex="0" aria-label="Selected omics steps"></div>
+      </div>
+      <button class="sidebar-expand" data-omics-toggle-sidebar="steps" aria-expanded="false" aria-controls="omics-selection-body-steps" aria-label="Expand selected steps column"><span class="sidebar-expand-arrow"><svg class="sidebar-chevron points-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></span><span class="sidebar-expand-title">Selected steps</span><span class="selection-count" id="omics-selection-rail-count-steps">0</span></button>
+    </aside>
+      <div class="layout-splitter splitter-vertical" id="omics-left-splitter" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize selected omics steps" aria-controls="omics-selection-sidebar-steps omics-workbench" title="Drag to resize · double-click to reset"></div>
+      <div id="omics-workbench">
+        <div class="middle" id="omics-main">
+          <section class="panel workflow-panel omics-workflow" id="omics-workflow-panel" aria-labelledby="omics-workflow-heading">
+            <div class="panel-heading"><h2 id="omics-workflow-heading">Omics workflow</h2><div class="lab-heading"><span id="omics-workflow-count">6 stages</span></div></div>
+            <div class="scroll-area workflow" id="omics-workflow-list" tabindex="0" aria-label="Omics workflow stages"></div>
+          </section>
+          <div class="layout-splitter splitter-vertical" id="omics-workflow-splitter" data-resize="workflow" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize omics workflow and objects panels" aria-controls="omics-workflow-panel omics-objects-panel" title="Drag to resize · double-click to reset"></div>
+          <section class="panel objects-panel omics-objects" id="omics-objects-panel" aria-labelledby="omics-objects-heading">
+            <div class="panel-heading"><h2 id="omics-objects-heading">Objects &amp; search parameters</h2><div class="objects-heading-actions"><span id="omics-objects-count"></span><select id="omics-kind-filter" aria-label="Filter omics object groups"><option value="all">All types</option></select></div></div>
+            <div class="scroll-area omics-panel-body" id="omics-object-groups" tabindex="0" aria-label="Omics search objects"></div>
+          </section>
+        </div>
+      </div>
+      <div class="layout-splitter splitter-vertical" id="omics-right-splitter" data-resize="right" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize selected omics objects" aria-controls="omics-workbench omics-selection-sidebar-objects" title="Drag to resize · double-click to reset"></div>
+      <aside class="selection-sidebar selection-sidebar-objects collapsed" id="omics-selection-sidebar-objects" aria-label="Selected objects">
+      <div class="selection-sidebar-heading" hidden>
+        <button class="sidebar-toggle" data-omics-toggle-sidebar="objects" aria-expanded="false" aria-controls="omics-selection-body-objects" aria-label="Collapse selected objects column"><svg class="sidebar-chevron points-right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></button>
+        <h2>Selected objects</h2><span class="selection-count" id="omics-selection-count-objects">0</span>
+      </div>
+      <div class="selection-sidebar-body" hidden id="omics-selection-body-objects">
+        <div class="selection-root"><span class="selection-root-icon" aria-hidden="true">◇</span><div><strong>Scientific objects</strong><span>Added to the search query</span></div></div>
+        <div class="selection-tree scroll-area" id="omics-selection-tree-objects" tabindex="0" aria-label="Selected scientific objects"></div>
+      </div>
+      <button class="sidebar-expand" data-omics-toggle-sidebar="objects" aria-expanded="false" aria-controls="omics-selection-body-objects" aria-label="Expand selected objects column"><span class="sidebar-expand-arrow"><svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4 3.5 8 7.5 12M12.5 4 8.5 8 12.5 12"/></svg></span><span class="sidebar-expand-title">Selected objects</span><span class="selection-count" id="omics-selection-rail-count-objects">0</span></button>
+    </aside>
+    </div>
+    <div class="layout-splitter splitter-horizontal" id="omics-query-splitter" data-resize="query" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize omics search query panel" aria-controls="omics-main omics-query-panel" title="Drag to resize · double-click to reset"></div>
+    <section class="panel query-panel omics-query" id="omics-query-panel" aria-labelledby="omics-query-heading">
+      <div class="panel-heading"><h2 id="omics-query-heading">Search query</h2><div class="query-heading-actions"><button id="omics-source-scope-button" class="header-button" type="button" aria-haspopup="dialog" aria-controls="data-sources-dialog" title="Configure data sources"><span class="omics-source-button-label">Data sources</span><span id="omics-source-scope-label" class="omics-source-mode">Auto</span></button><button id="omics-edit-prompt" class="header-button"><span class="edit-prompt-icon" aria-hidden="true">✎</span><span class="edit-prompt-label">Edit prompt</span></button></div></div>
+      <div class="query-content">
+        <div class="tags-line"><div id="omics-tags" class="tags" aria-label="Selected omics search terms"></div><button id="omics-clear-tags" class="text-button small">Clear</button></div>
+        <div class="query-input-row"><label class="sr-only" for="omics-prompt">Dataset search prompt</label><textarea id="omics-prompt" rows="2" readonly></textarea><button id="omics-find" class="primary action-button demo-action" title="Review and scan the curated dataset catalog"><span class="button-label">Find datasets</span><span aria-hidden="true">→</span></button></div>
+        <div id="omics-edit-actions" class="edit-actions" hidden><span>Changes apply to this query. Selected cards stay attached.</span><button id="omics-cancel-edit" class="secondary">Cancel</button><button id="omics-save-edit" class="primary compact">Save prompt</button></div>
+      </div>
+    </section>
+  </main>
+  <main id="omics-results-view" hidden aria-label="Omics analysis results">
+    <header class="results-header collection-header">
+      <div class="collection-name"><h1 id="omics-report-title"></h1><span class="collection-demo-label" id="omics-report-status"></span></div>
+    </header>
+    <div class="omics-results-grid" id="omics-results-grid">
+      <aside class="panel omics-analysis-nav" id="omics-analysis-nav" aria-labelledby="omics-analysis-sections-heading">
+        <div class="panel-heading"><h2 id="omics-analysis-sections-heading">Analysis sections</h2></div>
+        <div id="omics-analysis-sections" class="scroll-area omics-analysis-sections"></div>
+      </aside>
+      <div class="layout-splitter splitter-vertical" id="omics-report-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize analysis sections and report" aria-controls="omics-analysis-nav omics-analysis-content" title="Drag to resize · double-click to reset"></div>
+      <section class="panel omics-analysis-content" id="omics-analysis-content" aria-labelledby="omics-analysis-results-heading">
+        <div class="panel-heading"><h2 id="omics-analysis-results-heading">Analysis results</h2></div>
+        <div class="scroll-area omics-analysis-body" id="omics-analysis-body" tabindex="0"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="research-footer"><span id="footer-status">R085 · Web demo · curated evidence</span><button id="jobs" class="text-button small">Research log</button><button id="coverage-button" class="text-button small">Sources &amp; coverage</button></footer>
+  <footer id="omics-footer" hidden><span>R085 · Omics demo · source-reported data</span><button id="omics-log" class="text-button small">Omics log</button><button id="omics-policy" class="text-button small">Analysis policy &amp; coverage</button></footer>
+  <input id="omics-file-input" type="file" accept=".pdf,.txt,.md,.csv,.tsv,.json,application/pdf,text/plain" multiple hidden>
+  <dialog id="claude-connection-dialog" class="info-dialog" aria-labelledby="claude-connection-title">
+    <div class="source-top claude-connection-heading">
+      <h2 id="claude-connection-title">Claude connection</h2>
+      <button type="button" class="icon-button" id="claude-connection-close" aria-label="Close connection settings"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="claude-connection-body">
+      <section class="claude-connection-section" aria-labelledby="claude-account-heading">
+        <h3 id="claude-account-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9" r="2.65"/><path d="M6.2 18.9v-.9a5.8 5.8 0 0 1 11.6 0v.9"/></svg>Personal Claude account</h3>
+        <div class="claude-section-content">
+          <dl class="claude-connection-details">
+            <div><dt>Account</dt><dd><span class="claude-status-chip" data-account-status="signed-out" role="status" aria-live="polite"><span class="claude-status-dot" aria-hidden="true"></span><span id="claude-account-status">Not signed in</span></span></dd></div>
+            <div id="claude-account-name-row" hidden><dt>Signed in as</dt><dd id="claude-account-name"></dd></div>
+          </dl>
+          <p id="claude-account-note" class="claude-section-note" aria-live="polite">Account sign-in requires OAuth setup. Signing in identifies you; it does not connect the agent or grant access to your subscription limits.</p>
+          <div class="claude-section-actions">
+            <a id="claude-account-link" class="claude-external-action" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude account <span aria-hidden="true">↗</span></a>
+            <a id="claude-account-signin" class="claude-signin-action" target="_blank" rel="noopener noreferrer" hidden>Sign in with Claude <span aria-hidden="true">↗</span></a>
+            <button type="button" class="secondary" id="claude-account-refresh" hidden>Check sign-in</button>
+            <button type="button" class="secondary" id="claude-account-signout" hidden>Sign out</button>
+          </div>
+          <div id="claude-account-confirm" class="claude-disconnect-confirm" hidden>
+            <p>Sign out of cSTAR? Your Claude account and saved analyses will not be deleted.</p>
+            <div class="claude-confirm-actions"><button type="button" class="secondary" id="claude-account-keep">Cancel</button><button type="button" class="danger" id="claude-account-confirm-signout">Sign out</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="claude-connection-section" aria-labelledby="claude-api-heading">
+        <h3 id="claude-api-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8-8 2.2 2.2-2 2 1.1 1.1-2.2 2.2-1.1-1.1-3.8 3.8"/></svg>Claude API</h3>
+        <div class="claude-section-content">
+          <dl class="claude-connection-details">
+            <div><dt>Agent connection</dt><dd><span class="claude-status-chip" data-connection-status="disconnected" role="status" aria-live="polite"><span class="claude-status-dot" aria-hidden="true"></span><span id="claude-connection-status">Not connected</span></span></dd></div>
+            <div><dt>Provider</dt><dd>Anthropic</dd></div>
+            <div id="claude-connection-model-row" hidden><dt>Model</dt><dd id="claude-connection-model"></dd></div>
+          </dl>
+          <p id="claude-connection-note" class="claude-section-note" aria-live="polite">No backend is configured. Connect with API to review setup requirements.</p>
+          <div class="claude-section-actions">
+            <a id="claude-console-link" class="claude-external-action" href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer">Open Claude Console <span aria-hidden="true">↗</span></a>
+            <button type="button" class="primary compact" id="claude-connect">Connect with API</button>
+            <button type="button" class="primary compact" id="claude-check" hidden>Check connection</button>
+            <button type="button" class="secondary" id="claude-disconnect" hidden>Disconnect</button>
+          </div>
+          <div id="claude-disconnect-confirm" class="claude-disconnect-confirm" hidden>
+            <p>Disconnect Claude from both agents? Loaded files, saved analyses and queries will be kept.</p>
+            <div class="claude-confirm-actions"><button type="button" class="secondary" id="claude-cancel-disconnect">Keep connected</button><button type="button" class="danger" id="claude-confirm-disconnect">Disconnect</button></div>
+          </div>
+        </div>
+      </section>
+      <p class="claude-connection-note">Live agent execution requires a configured backend. This demo uses saved analyses; it does not send documents or prompts to Claude.</p>
+    </div>
+    <div class="claude-connection-footer">
+      <button type="button" class="secondary" id="claude-connection-cancel">Close</button>
+    </div>
+  </dialog>
+  <dialog id="data-sources-dialog" class="info-dialog" aria-labelledby="data-sources-title">
+    <div class="source-top data-sources-heading"><div><h2 id="data-sources-title">Data sources</h2><span id="data-sources-agent"></span></div><button type="button" class="icon-button" id="data-sources-close" aria-label="Close settings"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="data-sources-scroll" id="data-sources-scroll">
+      <fieldset class="omics-source-setting-modes"><legend>Search scope</legend>
+        <label><input type="radio" name="data-source-mode" data-source-mode="auto"><span>Automatic selection <small>(recommended)</small></span></label>
+        <label><input type="radio" name="data-source-mode" data-source-mode="manual"><span>Select sources manually</span></label>
+      </fieldset>
+      <div class="data-sources-selection-tools"><button type="button" class="text-button small" id="data-sources-select-all"><span class="data-sources-button-label">Select all</span></button><button type="button" class="text-button small" id="data-sources-clear-all"><span class="data-sources-button-label">Clear all</span></button></div>
+      <div id="data-sources-catalog"></div>
+      <button type="button" id="data-sources-custom-toggle" class="secondary data-sources-add" aria-expanded="false" aria-controls="data-sources-custom-form"><span class="data-sources-button-label">+ Add custom source</span></button>
+      <form id="data-sources-custom-form" hidden>
+        <label for="data-sources-custom-name">Source name</label><input id="data-sources-custom-name" maxlength="100" placeholder="Repository or database name" required>
+        <label for="data-sources-custom-url">Website or repository URL</label><input id="data-sources-custom-url" type="url" maxlength="2048" placeholder="https://…" required>
+        <label for="data-sources-custom-group">Category</label><select id="data-sources-custom-group"><option value="literature">Publications &amp; literature</option><option value="identity">Biological &amp; chemical databases</option><option value="omics">Omics repositories</option></select>
+        <p class="omics-source-setting-hint">Use a public base URL; do not enter credentials or API keys. Custom sources are available in both agents after Apply.</p>
+        <div id="data-sources-custom-error" role="alert"></div><button class="secondary" type="submit"><span class="data-sources-button-label">Add to catalog</span></button>
+      </form>
+    </div>
+    <div class="data-sources-footer">
+      <p id="data-sources-hint" class="omics-source-setting-hint" aria-live="polite"></p>
+      <p class="omics-source-connection-note">Status labels describe the demo or planned use, not live access. External connections are not configured. Loaded documents remain available.</p>
+      <div class="omics-source-setting-actions"><button type="button" class="secondary" id="data-sources-cancel"><span class="data-sources-button-label">Cancel</span></button><button type="button" class="primary compact" id="data-sources-apply"><span class="data-sources-button-label">Apply</span></button></div>
+    </div>
+  </dialog>
+  <dialog id="omics-dialog" class="info-dialog" aria-labelledby="omics-dialog-title"><div class="source-top"><h2 id="omics-dialog-title"></h2><button class="icon-button" id="omics-dialog-close" aria-label="Close"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div id="omics-dialog-body"></div></dialog>
+  <input id="pdf-input" type="file" accept="application/pdf,.pdf" multiple hidden>
+  <input id="json-input" type="file" accept="application/json,.json" hidden>
+  <dialog id="lab" aria-labelledby="lab-name"><div class="source-top"><h2 id="lab-name"></h2><button class="icon-button" data-close="lab" aria-label="Close panel"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="scroll-area" id="lab-body"></div></dialog>
+  <dialog id="task-action-dialog" class="confirm-dialog task-action-dialog" aria-labelledby="task-action-title" aria-describedby="task-action-message">
+    <h2 id="task-action-title"></h2>
+    <div id="task-action-name" class="task-action-name"></div>
+    <p id="task-action-message"></p>
+    <div class="task-action-dialog-actions">
+      <button class="secondary" type="button" id="task-action-cancel"><span>Cancel</span></button>
+      <button class="task-action-danger" type="button" id="task-action-accept"><span id="task-action-accept-label"></span></button>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Change selected cards?</h2><p id="confirm-message"></p><div class="dialog-actions"><button class="secondary" id="confirm-cancel">Cancel</button><button class="primary compact" id="confirm-accept">Change tags &amp; reset prompt</button></div></dialog>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title"><div class="source-top"><div><span class="eyebrow" id="source-document"></span><h2 id="source-title"></h2></div><button class="icon-button" data-close="source-dialog" aria-label="Close source"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="source-toolbar"><button id="source-prev" class="secondary">← Previous</button><span id="source-page"></span><button id="source-next" class="secondary">Next →</button><a id="source-pdf" class="secondary" target="_blank" rel="noopener">Open PDF ↗</a></div><div class="source-body"><div id="sheet"><img id="source-image" alt="Original PDF page"><span id="region" hidden></span></div><details><summary>Extracted page text</summary><pre id="source-text"></pre></details></div></dialog>
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><div class="source-top"><h2 id="info-title"></h2><button class="icon-button" data-close="info-dialog" aria-label="Close details"><svg class="dialog-close-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div id="info-body"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

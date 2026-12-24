@@ -1,0 +1,74 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+global.window={};
+global.document={getElementById:()=>null};
+require(path.join(__dirname,'..','claude-connection.js'));
+const C=window.CSTARClaudeConnection, timestamp=Date.parse('2026-12-24T01:00:00Z');
+const endpoint=C.eligibleEndpoint('/api/claude/connection','https://cstar.example.org/demo/');
+assert.equal(endpoint,'https://cstar.example.org/api/claude/connection');
+assert.equal(C.eligibleEndpoint(null,'https://cstar.example.org/'),null);
+assert.equal(C.eligibleEndpoint('https://api.anthropic.com/v1/messages','https://cstar.example.org/'),null);
+assert.equal(C.eligibleEndpoint('/api?key=secret','https://cstar.example.org/'),null);
+assert.equal(C.eligibleEndpoint('/api','http://example.org/'),null);
+assert.equal(C.eligibleEndpoint('/api','http://localhost:8000/'),'http://localhost:8000/api');
+const fresh={format:C.format,provider:'anthropic',status:'connected',verified:true,verifiedAt:new Date(timestamp).toISOString(),model:'verified-model'};
+const disconnected={format:C.format,provider:'anthropic',status:'disconnected',verified:false};
+let scheduled,changes=[],actions=[],response=fresh;
+function controller(dispatch,configured=true){
+ return C.create({endpoint:configured?endpoint:null,dispatch,now:()=>timestamp,onChange:s=>changes.push(s),schedule:fn=>{scheduled=fn;return 1},unschedule:()=>{scheduled=null}});
+}
+(async()=>{
+  const absent=controller(()=>{throw Error('must never contact a backend in static demo')},false);
+  assert.equal(absent.getState().label,'Not connected');
+  await absent.connect();
+  assert.equal(absent.getState().status,'disconnected');assert.equal(absent.getState().setupRequired,true);
+  const c=controller(async action=>{actions.push(action);return response;});
+  let pending=c.connect();
+  assert.equal(c.getState().status,'connecting');
+  await pending;
+  assert.equal(c.getState().status,'connected');assert.equal(c.getState().model,'verified-model');
+  assert.equal(c.getState().verifiedAt,timestamp);
+  assert.ok(typeof scheduled==='function');
+  await c.status();await c.check();
+  assert.deepEqual(actions,['connect','status','verify']);
+  scheduled();assert.equal(c.getState().status,'disconnected');assert.match(c.getState().message,/expired/);
+  response={...fresh,verified:false};await c.connect();assert.equal(c.getState().status,'error');
+  response={...fresh,verifiedAt:new Date(timestamp-300001).toISOString()};await c.connect();assert.equal(c.getState().status,'error');
+  response={...fresh,provider:'another'};await c.connect();assert.equal(c.getState().status,'error');
+  response=fresh;await c.connect();assert.equal(c.getState().status,'connected');
+  await c.disconnect();assert.equal(c.getState().status,'error'); // still connected on server, not a confirmed disconnect
+  response=disconnected;await c.disconnect();assert.equal(c.getState().status,'disconnected');
+  const failing=controller(async()=>{throw Error('secret/raw error');});
+  await failing.connect();assert.equal(failing.getState().status,'error');assert.ok(!failing.getState().message.includes('secret'));
+  // The account identity controller is deliberately independent of API connectivity.
+  const accountEndpoint='https://cstar.example.org/api/claude/account';
+  const signedIn={format:C.accountFormat,provider:'anthropic',status:'signed-in',authenticated:true,name:'Test person'};
+  const signedOut={format:C.accountFormat,provider:'anthropic',status:'signed-out',authenticated:false};
+  const offlineAccount=C.createAccount({endpoint:null,dispatch:()=>{throw Error('offline must not request')}});
+  assert.equal((await offlineAccount.status()).status,'signed-out');
+  let accountResponse=signedIn, accountActions=[];
+  const account=C.createAccount({endpoint:accountEndpoint,dispatch:async(action,url,format)=>{
+    assert.equal(url,accountEndpoint);assert.equal(format,C.accountFormat);accountActions.push(action);return accountResponse;
+  }});
+  const untouchedApi=controller(async()=>fresh,false);
+  const pendingAccount=account.status();assert.equal(account.getState().status,'checking');await pendingAccount;
+  assert.equal(account.getState().status,'signed-in');assert.equal(account.getState().name,'Test person');
+  assert.equal(untouchedApi.getState().status,'disconnected');
+  accountResponse={...signedIn,authenticated:false};await account.status();
+  assert.equal(account.getState().status,'error');assert.equal(account.getState().name,null);
+  accountResponse=fresh;await account.status();assert.equal(account.getState().status,'error');
+  accountResponse=signedIn;await account.status();await account.signout();assert.equal(account.getState().status,'error');
+  accountResponse=signedOut;await account.signout();assert.equal(account.getState().status,'signed-out');
+  assert.equal(untouchedApi.getState().status,'disconnected');
+  assert.deepEqual(accountActions,['status','status','status','status','signout','signout']);
+  const root=path.join(__dirname,'..');
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.ok(html.includes('aria-controls="claude-connection-dialog"'));
+  for(const id of ['claude-profile','claude-connection-dialog','claude-connect','claude-check','claude-disconnect','claude-confirm-disconnect','claude-connection-status','claude-account-status','claude-account-signin','claude-account-link','claude-account-refresh','claude-account-signout','claude-account-confirm-signout','claude-console-link'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+  assert.match(fs.readFileSync(path.join(root,'claude-connection-config.js'),'utf8'),/endpoint: null/);
+  assert.match(fs.readFileSync(path.join(root,'claude-connection-config.js'),'utf8'),/accountEndpoint: null/);
+  assert.match(fs.readFileSync(path.join(root,'claude-connection-config.js'),'utf8'),/accountSignInPath: null/);
+  assert.match(html,/href="https:\/\/claude\.ai\/" target="_blank" rel="noopener noreferrer"/);
+  console.log('PASS: separate verified account identity, independent API status, shared connection states, actual verification gate, stale/invalid/error handling, explicit recheck, confirmed disconnect, default offline config, unique modal controls.');
+})().catch(err=>{console.error(err);process.exit(1)});

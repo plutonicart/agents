@@ -1,0 +1,1125 @@
+/* R052 — independent Omics workflow and complete saved-analysis views. */
+.omics-match{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;padding:3px 6px;border:1px solid #b1cfdc;background:#f4fafb;border-radius:5px;color:#28647b;min-width:62px}
+.omics-match strong{font-size:13px;line-height:1.1;font-variant-numeric:tabular-nums}
+.omics-match small{font-size:8.5px;white-space:nowrap;color:#557b8c}
+.omics-source{display:inline-flex;align-items:center;max-width:100%;white-space:normal;text-align:left;border:0;background:transparent;color:#246b9c;font-size:10.5px;line-height:1.4;padding:2px 3px;text-decoration:underline;text-underline-offset:2px}
+.omics-source:hover{color:#123d60}
+.omics-subtle{font-size:11px;color:#617d91}
+.omics-detail-title{padding:10px 12px;border:1px solid #bdd7e5;background:#f5fbff;border-radius:7px}
+.omics-detail-title h2{color:#1e4563;font-size:17px;line-height:1.25;margin:4px 0 7px}
+.omics-detail-title p{margin:0 0 10px;line-height:1.5}
+.omics-inline-actions,.omics-refs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.omics-inline-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.omics-review-block{margin-top:9px;padding:10px 12px;border:1px solid #c9dde9;background:#fff;border-radius:6px}
+.omics-review-block h3{font-size:12px;color:#245677;margin:0 0 7px}
+.omics-review-block p{margin:5px 0;line-height:1.5}
+.omics-detail-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.omics-passport{width:100%;border-collapse:collapse;line-height:1.4;font-size:11px;table-layout:fixed}
+.omics-passport th,.omics-passport td{text-align:left;vertical-align:top;padding:6px 5px;border-top:1px solid #e1ecf3;overflow-wrap:anywhere}
+.omics-passport th{width:31%;color:#53738a;font-weight:600}
+.omics-passport td{color:#1d4560}
+.omics-finding{padding:8px 9px;margin:6px 0;background:#f3f8fc;border:1px solid #d3e4ee;border-radius:5px;line-height:1.45;font-size:11.5px}
+.omics-finding strong{color:#265676}
+.omics-finding p{margin:4px 0}
+.omics-criterion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px;padding:7px 0;border-top:1px solid #d7e6ed;font-size:11px}
+.omics-criterion p{grid-column:1/-1;margin:0;color:#496b82}
+.omics-positive{color:#317954}.omics-partial{color:#916c24}.omics-unknown{color:#677d8b}
+.omics-related-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px}
+.omics-related{display:flex;align-items:center;gap:5px;border:1px solid #c7dce9;background:#f4faff;padding:4px;border-radius:5px;min-width:0}
+.omics-linked-object{flex:1;min-width:0;border:none;background:transparent;color:#265676;font-size:11px;font-weight:600;text-align:left;overflow-wrap:anywhere}
+.omics-linked-choice{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin:6px 0;padding:9px;border:1px solid #a9cadf;border-radius:5px;background:#edf7fd;color:#265676;text-align:left;font-size:12px}
+.omics-linked-choice span{font-size:10px;color:#5d7c92}
+.omics-linked-choice:hover{border-color:#488fba;background:#e2f1fb}
+.omics-gaps{padding-left:18px;margin:0;color:#45677d}
+.omics-gaps li{margin:4px 0}
+.omics-query-tag{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;flex:none;height:26px;border:1px solid #a9c7e4;border-radius:6px;background:linear-gradient(#f4faff,#d8eeff);font-size:10.5px;font-weight:600;padding:0 8px;color:#234d68;white-space:nowrap}
+.omics-query-tag span{font-size:15px;line-height:1}
+.omics-empty-tags{font-size:11px;color:#6e8498;display:flex;align-items:center;height:26px;white-space:nowrap}
+.omics-empty{color:#617e91;font-size:12px;padding:12px;text-align:center}
+.omics-search-question{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #c7dce9;padding:9px;border-radius:5px;background:#f4f9fd;font-size:12px}
+.omics-file-icon{display:grid;place-items:center;width:34px;height:40px;color:#638dab;flex:none;font-size:24px}
+#omics-dialog{width:min(710px,calc(100vw - 24px));max-height:86vh;padding:0}
+#omics-dialog-body{padding:14px 18px;overflow-y:auto;max-height:calc(86vh - 45px);line-height:1.5;font-size:12px}
+#omics-dialog-body li{margin-bottom:7px}
+#omics-footer{gap:10px}
+/* The wordmark never changes position or width; the active mode button is
+   the back action when its respective results view is open. */
+.topbar .searches-toolbar{grid-template-columns:clamp(290px,22vw,422px) 1px minmax(0,1fr)}
+.agent-nav{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:9px;min-width:0;grid-column:1}
+.agent-wordmark{display:flex;align-items:center;justify-content:center;min-width:0;height:28px}
+.topbar .agent-wordmark :is(#home,#back-workspace){display:none!important}
+.agent-mark{display:grid;place-items:center;width:100%;height:28px;color:#173955;font-size:14px;font-weight:700;line-height:1;letter-spacing:.01em}
+.agent-switch{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:28px;border:1px solid #80accb;border-radius:6px;overflow:hidden;background:#f6fbff}
+.agent-switch button{position:relative;min-width:0;margin:0;padding:0 12px;border:0;border-radius:0;color:#26536e;background:transparent;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;font-size:11px;font-weight:650}
+/* The central divider owns its own 1px track, leaving exactly equal button tracks. */
+.agent-switch::before{content:"";grid-column:2;grid-row:1;background:#91b9d1;pointer-events:none}
+.agent-switch button:first-child{grid-column:1;grid-row:1}
+.agent-switch button+button{grid-column:3;grid-row:1}
+.agent-switch button[aria-pressed=true]{background:linear-gradient(#c9e4f8,#9bc7e7);color:#163d59;box-shadow:inset 0 1px 0 #f7fcff99}
+.agent-switch button:hover:not([aria-pressed=true]){background:#e2f1fb}
+.agent-switch button:focus-visible{outline:2px solid #1675ad;outline-offset:-2px}
+.agent-mode-label{display:block;min-width:0;text-align:center;line-height:1}
+.agent-back-arrow{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:15px;line-height:1;font-weight:600;pointer-events:none}
+.agent-omics #app-workspace,.agent-omics #results-view{display:none!important}
+
+/* Stable two-pane workbench: search stages on the left, scientific search
+   objects on the right, and query composer always at the bottom. */
+#omics-workspace,#omics-results-view{flex:1;min-width:0;min-height:0;display:grid;gap:8px;padding:8px 8px 4px;overflow:hidden}
+#omics-workspace{grid-template-rows:minmax(0,1fr) auto}
+#omics-main{display:grid;grid-template-columns:minmax(225px,.56fr) minmax(0,1fr);gap:8px;min-height:0}
+#omics-main>.panel,.omics-results-grid>.panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:#f8fcff}
+#omics-results-view .panel-heading{background:linear-gradient(180deg,#e1f1fd,#b1d6f1);box-shadow:inset 0 -1px #a5c7e0;color:#173e5c}
+.omics-panel-body{flex:1;min-height:0;font-size:12px;line-height:1.45}
+#omics-workflow-list{padding:0}
+.omics-stage-row{display:flex;align-items:flex-start;gap:11px;width:100%;padding:12px 14px;min-height:59px;background:#f3f9fe;border:0;border-bottom:1px solid #c9deed;color:#173b57;text-align:left}
+.omics-stage-row:hover{background:#e6f3fd}
+.omics-stage-row.is-selected{background:#e1f2e7;border-bottom-color:#b9d8c6;box-shadow:inset 3px 0 #5c9e74}
+.omics-check-circle{display:grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;border:1px solid #6fa7cc;background:#fff;color:#3179a6;font-weight:650;font-size:12px;line-height:1}
+.omics-stage-row .omics-check-circle{margin-top:1px}
+.is-selected>.omics-check-circle,.is-selected .omics-choice-button>.omics-check-circle{background:#39965c;border-color:#388957;color:#fff;font-size:12px}
+.omics-stage-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.omics-stage-copy strong{font-size:13px;font-weight:650;line-height:1.25}
+.omics-stage-number{font-variant-numeric:tabular-nums}
+.omics-stage-copy>span{font-size:11px;color:#47677f;line-height:1.45}
+#omics-object-groups{padding:4px 10px 9px}
+/* R062: two complete catalog shelves, matching the report section treatment. */
+.omics-catalog-section{min-width:0;margin:0 0 9px;border:1px solid #bfd7e8;border-radius:6px;overflow:hidden;background:#fff}
+.omics-catalog-section:last-child{margin-bottom:0}
+.omics-catalog-heading{margin:0;padding:6px 10px;background:linear-gradient(#deeffd,#bedcf3);border-bottom:1px solid #bad5e8;color:#194663;font-size:12.5px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.omics-catalog-section>.omics-object-group{padding-inline:8px}
+.omics-object-group{display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);align-items:start;gap:8px;padding:9px 0;border-bottom:1px solid #d5e5f0}
+.omics-object-group:last-child{border-bottom:0}
+.omics-object-group h4{margin:0;padding:7px 3px 0 3px;color:#244a69;font-size:11.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.omics-object-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.omics-choice{display:flex;align-items:stretch;min-height:32px;min-width:0;border:1px solid #b6d2e7;border-radius:5px;background:linear-gradient(#fafdff,#f0f7fc);overflow:hidden}
+.omics-choice:hover{border-color:#5f9ac6}
+.omics-choice.is-selected{background:linear-gradient(#eef9ef,#dceddf);border-color:#a1c9ac}
+.omics-choice-button{display:flex;align-items:center;gap:7px;flex:1;min-width:0;background:transparent;border:0;text-align:left;padding:6px;color:#153a56;font-size:11px;font-weight:600;line-height:1.3}
+.omics-choice-button>span:last-child{min-width:0;overflow-wrap:anywhere}
+.omics-choice-button .omics-check-circle{width:15px;height:15px;font-size:11px}
+.omics-object-info{display:flex;align-items:center;justify-content:center;width:20px;flex:none;border:0;color:#6894b0;background:transparent;font-size:12px;padding:0}
+.omics-object-info:hover{background:#dcebf6;color:#146a9e}
+.omics-choice-button:focus-visible,.omics-object-info:focus-visible{outline-offset:-2px}
+.omics-query-tag{max-width:100%;overflow-wrap:anywhere}
+.omics-empty-tags{white-space:normal}
+
+/* Full-width report content with a single navigation pane and a nested
+   source tree. No dedicated dataset/source panel. */
+#omics-results-view{grid-template-rows:auto minmax(0,1fr);padding-inline:var(--results-inset,10px)}
+.omics-results-grid{display:grid;grid-template-columns:clamp(220px,19.5vw,350px) minmax(0,1fr);gap:8px;min-height:0}
+.omics-analysis-sections{flex:1;min-height:0;padding:8px 8px 12px}
+.omics-icon{display:inline-block;width:17px;height:17px;flex:none;vertical-align:middle}
+.omics-analysis-nav-row{display:flex;align-items:center;gap:9px;text-align:left;min-height:37px;width:100%;border:1px solid transparent;border-bottom:1px solid #d4e4f0;border-radius:0;background:transparent;font-size:12px;line-height:1.3;font-weight:550;color:#204561;padding:7px 9px;cursor:pointer}
+.omics-analysis-nav-row>span,.omics-analysis-nav-row>strong{flex:1;min-width:0}
+.omics-nav-chevron,.omics-tree-chevron{width:13px;height:13px;margin-left:auto}
+.omics-analysis-nav-row[aria-current=page]{border:1px solid #9dc5e5;border-radius:5px;background:#d1e8fa;color:#153e69;font-weight:700}
+.omics-analysis-nav-row:hover{background:#e3f1fc;border-radius:5px}
+.omics-analysis-nav-row:focus-visible{outline-offset:-2px}
+.omics-source-tree{margin-top:4px}
+.omics-source-tree summary,.omics-tree-branch summary{list-style:none}
+.omics-source-tree summary::-webkit-details-marker,.omics-tree-branch summary::-webkit-details-marker{display:none}
+.omics-source-tree[open]>.omics-analysis-nav-row{background:#dceefc;border:1px solid #adcfe9;border-radius:5px}
+.omics-source-tree[open]>.omics-analysis-nav-row .omics-tree-chevron{transform:rotate(90deg)}
+.omics-tree-content{padding:4px 0 1px 10px;margin-left:12px;border-left:1px solid #b3cde1}
+.omics-tree-branch{margin:3px 0}
+.omics-tree-branch>summary{display:flex;align-items:center;gap:5px;padding:5px 0;font-size:11.5px;font-weight:650;line-height:1.3;color:#234863;cursor:pointer}
+.omics-tree-branch>summary::before{content:"";flex:none;width:6px;height:6px;border-right:1.5px solid #4d7797;border-top:1.5px solid #4d7797;transform:rotate(45deg);margin:0 2px}
+.omics-tree-branch[open]>summary::before{transform:rotate(135deg)}
+.omics-tree-branch .omics-icon{width:14px;height:14px}
+.omics-tree-children{border-left:1px solid #c3d9e8;margin:0 0 0 7px;padding:0 0 2px 9px}
+.omics-tree-source{display:block;position:relative;text-align:left;max-width:100%;border:0;background:transparent;color:#246b9c;font-size:10.5px;line-height:1.4;padding:4px 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:2px}
+.omics-tree-source::before{content:"";width:6px;border-top:1px solid #c3d9e8;position:absolute;left:-9px;top:12px}
+.omics-tree-dataset{display:flex;align-items:flex-start;gap:3px;padding:3px 0}
+.omics-tree-dataset-label{display:flex;align-items:flex-start;gap:5px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:#215b86;font-size:11px;font-weight:650;line-height:1.4;padding:0}
+.omics-tree-dataset-label span{overflow-wrap:anywhere}
+.omics-tree-dataset>a{flex:none;padding:0 1px;font-size:13px;line-height:1.2}
+.omics-tree-note{margin:4px 0 2px;font-size:10px}
+.omics-analysis-body{flex:1;min-height:0;padding:10px 11px 14px;font-size:12px;line-height:1.45;color:#1a3b55;overflow-x:hidden}
+.omics-overview-question,.omics-overview-conclusion{display:grid;grid-template-columns:clamp(120px,13%,180px) minmax(0,1fr);align-items:start;gap:8px;padding:9px 12px;margin-bottom:8px;border:1px solid #c1e0cc;border-radius:6px;background:#e9f6ec;overflow-wrap:anywhere}
+.omics-overview-conclusion{background:#e5f1fc;border-color:#c1d9ec}
+.omics-overview-question>strong,.omics-overview-conclusion>strong{font-weight:700;color:#163d5a}
+.omics-inline-refs{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:2px 5px}
+.omics-inline-refs .omics-source{font-size:10.5px;line-height:1.35;padding:2px 3px}
+.omics-overview-conclusion .omics-inline-refs{margin-top:4px}
+.omics-report-block{margin:0 0 9px;border:1px solid #bfd7e8;border-radius:6px;overflow:hidden;background:#fff}
+.omics-report-block h3{margin:0;padding:6px 10px;background:linear-gradient(#deeffd,#bedcf3);border-bottom:1px solid #bad5e8;color:#194663;font-size:12.5px;line-height:1.3;font-weight:700}
+.omics-report-block-body{--omics-report-label-width:21%;padding:0;min-width:0}
+.omics-report-block-body>p{margin:9px 11px}
+.omics-report-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:11.5px;line-height:1.4}
+.omics-report-table :is(th,td){padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #d4e4ef;border-right:1px solid #d4e4ef}
+.omics-report-table tr:last-child :is(th,td){border-bottom:0}
+.omics-report-table :is(th,td):last-child{border-right:0}
+.omics-report-table th{color:#254d6a;font-weight:650;background:#edf5fb}
+.omics-report-table thead th{background:#e0effa}
+:is(.omics-context-table,.omics-comparison-table) th:first-child{width:var(--omics-report-label-width)}
+.omics-context-table .omics-evidence-cell{width:clamp(120px,19%,190px)}
+.omics-comparison-table :is(th,td):last-child{width:clamp(120px,16%,185px)}
+.omics-report-finding{display:grid;grid-template-columns:var(--omics-report-label-width) minmax(0,1fr) minmax(135px,19%);align-items:stretch;border-bottom:1px solid #d3e4ee;min-width:0}
+.omics-report-finding:last-child{border-bottom:0}
+.omics-finding-name{display:flex;align-items:flex-start;gap:8px;background:#f0f8fe;padding:10px 9px;border-right:1px solid #d6e5ee;min-width:0}
+.omics-finding-index{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid #9dcaab;border-radius:50%;background:#e1f2e6;color:#2c7750;font-weight:700;font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
+.omics-finding-name>div{min-width:0;line-height:1.35;padding-top:1px}
+.omics-finding-name strong{display:block;font-weight:650;overflow-wrap:anywhere}
+.omics-finding-kind{display:block;margin-top:3px;font-size:10px;color:#537b91;line-height:1.35}
+.omics-finding-text{padding:10px 8px;overflow-wrap:anywhere;font-size:12px}
+.omics-finding-links{display:flex;align-items:flex-start;justify-content:flex-start;border-left:1px solid #d6e5ee;padding:8px 6px;background:#f8fcff}
+.omics-finding-links .omics-inline-refs{flex-direction:column;align-items:flex-start;gap:5px}
+.omics-finding-links .omics-source{background:#f5fbff;border:1px solid #abcce3;border-radius:4px;padding:3px 5px;text-decoration:none}
+.omics-finding-links .omics-source:hover{background:#e2f1fc}
+.omics-report-limits{margin:0;padding:9px 14px 9px 27px}
+.omics-report-limits li{margin:3px 0}
+.omics-local-result{padding:10px 12px;border-bottom:1px solid #d6e5ee}
+.omics-local-result:last-child{border:0}
+.omics-local-result h4{font-size:13px;margin:0 0 5px}
+.omics-local-result p{margin:4px 0}
+.omics-local-result .secondary{margin-top:5px}
+@media(min-width:1101px) and (max-width:1320px){
+  .topbar .searches-toolbar{grid-template-columns:285px 1px minmax(0,1fr)}
+  .toolbar-sections{--toolbar-gap:8px}
+  .topbar .toolbar-glyph{width:13px;height:13px;flex-basis:13px}
+  .agent-switch button{font-size:10px}
+  .agent-back-arrow{left:4px;font-size:13px}
+}
+@media(max-width:1400px){.omics-object-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){
+  .topbar .searches-toolbar{grid-template-columns:minmax(0,1fr)}
+  .agent-nav{max-width:422px}
+  #omics-main{grid-template-columns:minmax(195px,.53fr) minmax(0,1fr)}
+  .omics-object-group{grid-template-columns:minmax(0,1fr);gap:5px}
+  .omics-object-group h4{padding:0}
+  .omics-object-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .omics-results-grid{grid-template-columns:minmax(190px,24%) minmax(0,1fr)}
+  .omics-report-finding{grid-template-columns:var(--omics-report-label-width) minmax(0,1fr)}
+  .omics-finding-links{grid-column:1/-1;border-left:0;border-top:1px solid #e1edf6;padding:5px 9px}
+  .omics-finding-links .omics-inline-refs{flex-direction:row}
+}
+@media(max-width:760px){
+  #omics-workspace,#omics-results-view{overflow:auto;display:flex;flex-direction:column;min-height:0}
+  #omics-main,.omics-results-grid{display:flex;flex-direction:column;min-height:0;flex:none}
+  #omics-main>.omics-workflow{flex:none}
+  #omics-workflow-list{max-height:48vh;overflow:auto}
+  #omics-object-groups{max-height:58vh;overflow:auto}
+  .omics-results-grid>.omics-analysis-nav{flex:none}
+  .omics-analysis-sections{max-height:38vh}
+  .omics-analysis-body{overflow:visible}
+  .omics-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .omics-query{flex:none}
+  .omics-report-table{table-layout:auto;font-size:10.5px}
+  .omics-report-table :is(th,td){padding:5px}
+  .omics-context-table .omics-evidence-cell,.omics-comparison-table :is(th,td):last-child{width:auto}
+  .omics-overview-question,.omics-overview-conclusion{grid-template-columns:1fr;gap:3px}
+}
+@media(min-width:501px) and (max-width:760px){
+  .omics-report-table{table-layout:fixed}
+  .omics-context-table .omics-evidence-cell{width:19%}
+  .omics-comparison-table :is(th,td):last-child{width:16%}
+  .omics-finding-text{padding-inline:5px}
+}
+@media(max-width:500px){
+  .agent-nav{grid-template-columns:54px minmax(0,1fr)}
+  .agent-switch button{font-size:10.5px}
+  .agent-back-arrow{left:3px;font-size:12px}
+  .omics-report-finding{grid-template-columns:1fr}
+  .omics-finding-name{border-right:0}
+  .omics-finding-text{padding:8px 9px}
+  .omics-finding-links{grid-column:1}
+}
+.omics-repository{font-size:11px;color:#527c9c;font-weight:700}
+
+/* R053: shared workbench geometry; keep the two agents' layout state separate. */
+.agent-switch button.has-back{padding-left:30px;padding-right:4px}
+.agent-back-arrow{left:2px;top:50%;width:26px;height:19px;display:grid;place-items:center;border-right:1px solid #6c9fbe;color:#1b5375}
+.agent-back-arrow svg{width:15px;height:15px;display:block}
+.agent-back-arrow[hidden]{display:none}
+#omics-workspace{grid-template-rows:minmax(160px,1fr) 8px var(--query-height,190px);gap:0;padding:8px var(--page-inset) 4px}
+#omics-workbench{display:grid;grid-template-rows:minmax(0,1fr);min-width:0;min-height:0}
+#omics-main.middle{grid-template-columns:minmax(0,var(--workflow-width,32.5%)) 8px minmax(0,1fr);gap:0;min-width:0;min-height:0}
+#omics-main>.panel{background:rgba(255,255,255,.94)}
+#omics-workflow-list{padding:10px 9px 14px 36px;max-height:none}
+#omics-object-groups{max-height:none}
+.omics-choice.related{border-color:#76a7cb}
+.omics-choice.is-selected.related{border-color:#69a6c5}
+.omics-choice-button:focus-visible{outline:2px solid #1675ad;outline-offset:-2px}
+#omics-results-grid{grid-template-columns:minmax(0,var(--omics-report-nav-width,clamp(220px,19.5vw,350px))) 8px minmax(0,1fr);gap:0;min-width:0}
+.omics-resource-card{border:1px solid #c9dde9;border-radius:6px;padding:12px;margin:0 0 9px;background:#fff;overflow-wrap:anywhere}
+.omics-resource-card:last-child{margin-bottom:0}
+.omics-resource-card h4{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:#245677;margin:0 0 10px}
+.omics-resource-card p{line-height:1.5;margin:6px 0}
+.omics-resource-pages{border-top:1px solid #e0ebf2}
+.omics-resource-page{display:grid;grid-template-columns:minmax(102px,auto) minmax(0,1fr);align-items:start;gap:12px;padding:6px 0;border-bottom:1px solid #e0ebf2;color:#496b82;font-size:11px;line-height:1.45}
+.omics-resource-page:last-child{border-bottom:0}
+@container(max-width:780px){
+  .omics-object-group{grid-template-columns:minmax(0,1fr);gap:5px}
+  .omics-object-group h4{padding:0}
+  .omics-object-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:480px){.omics-object-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:298px){.omics-object-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:741px){
+  #omics-workspace{display:grid;overflow:hidden}
+  #omics-results-view{display:grid;overflow:hidden}
+  #omics-main.middle,#omics-results-grid{display:grid}
+  #omics-main>.omics-workflow,.omics-results-grid>.omics-analysis-nav{height:auto;flex:initial}
+  .omics-analysis-sections{max-height:none}
+  .omics-analysis-body{overflow:auto}
+}
+@media(max-width:1320px){
+  .agent-switch button.has-back{padding-left:24px;padding-right:2px}
+  .agent-back-arrow{width:22px;height:17px}
+  .agent-back-arrow svg{width:13px;height:13px}
+}
+@media(max-width:740px){
+  #omics-workspace{flex:none;gap:8px;padding:8px var(--page-inset)}
+  #omics-workbench{order:1;display:block;width:100%}
+  #omics-main.middle,#omics-results-grid{display:flex;flex-direction:column;gap:8px}
+  #omics-workflow-list,#omics-object-groups{max-height:none}
+  .omics-resource-page{grid-template-columns:1fr;gap:3px}
+}
+
+/* R060: independent data-source scope controls; no live connector implied. */
+:is(#omics-source-scope-button,#research-source-scope-button){min-width:0;gap:6px;white-space:nowrap;flex:none;align-items:center;padding:0 7px;line-height:1}
+/* R063: screenshot measurement showed the primary label 2px above the button center. */
+.omics-source-button-label{display:block;line-height:1;transform:translateY(1px)}
+.omics-source-mode{display:inline-flex;align-items:center;justify-content:center;height:14px;padding:0 4px 2px;border-radius:3px;background:#dcecf8;color:#285d7d;font-size:9px;font-weight:650;line-height:1}
+.omics-source-setting-modes,.omics-source-setting-list{border:1px solid #b9d1e2;border-radius:5px;padding:7px 10px 9px;margin:0 0 11px;min-width:0}
+.omics-source-setting-modes legend,.omics-source-setting-list legend{font-size:11px;font-weight:650;color:#234e6c;padding:0 4px}
+.omics-source-setting-modes label,.omics-source-setting-row{display:flex;align-items:center;gap:8px;min-height:31px;color:#23455e;font-size:11.5px}
+.omics-source-setting-modes small{font-size:10px;color:#597b92}
+.omics-source-setting-modes input,.omics-source-setting-row input{width:15px;height:15px;flex:none;accent-color:#327db9;margin:0}
+.omics-source-setting-row+.omics-source-setting-row{border-top:1px solid #dce8f1}
+.omics-source-setting-name{font-weight:600;flex:1}
+.omics-connection-status{font-size:10px;white-space:nowrap;color:#6b8190}
+.omics-source-setting-hint,.omics-source-connection-note{font-size:11px;color:#527089;margin:8px 0;line-height:1.45}
+.omics-source-connection-note{padding:7px 9px;background:#ecf4fa;border-radius:4px;color:#47677e}
+.omics-source-setting-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+@media(max-width:390px){:is(#omics-source-scope-button,#research-source-scope-button){font-size:9px;padding-inline:4px;gap:3px}.omics-source-mode{padding-inline:3px;font-size:8px}}
+
+/* R064: shared source catalog; settings remain mode-specific. */
+#data-sources-dialog{width:min(510px,calc(100vw - 24px));max-height:90dvh;padding:0;overflow:hidden}
+#data-sources-dialog[open]{display:flex;flex-direction:column}
+.data-sources-heading{padding:12px 16px;flex-shrink:0}
+.data-sources-heading h2{margin:0;font-size:17px}
+#data-sources-agent{display:block;color:#56758a;font-size:11px;margin-top:3px}
+.data-sources-scroll{padding:10px 14px 12px;min-height:0;overflow-y:auto;scrollbar-width:thin}
+#data-sources-dialog .omics-source-setting-list{margin-bottom:9px}
+#data-sources-dialog .omics-source-setting-row{min-height:28px;gap:7px}
+#data-sources-dialog .omics-source-setting-row input{flex:0 0 15px}
+#data-sources-dialog .omics-source-setting-name{min-width:0;overflow-wrap:anywhere}
+#data-sources-dialog .omics-connection-status{text-align:right;white-space:normal;max-width:42%;line-height:1.2}
+.data-sources-add{width:100%;text-align:left;min-height:29px;font-size:11px;font-weight:650}
+#data-sources-custom-form{margin-top:8px;padding:9px;border:1px solid #c6dce9;border-radius:5px;background:#f7fbff;display:grid;grid-template-columns:1fr;gap:5px}
+#data-sources-custom-form label{font-size:11px;font-weight:650;color:#234e6c}
+#data-sources-custom-form input,#data-sources-custom-form select{min-width:0;width:100%;padding:6px;border:1px solid #b9d1e2;border-radius:4px;background:#fff;font-size:12px}
+#data-sources-custom-form p{margin:3px 0}
+#data-sources-custom-error{font-size:11px;color:#a42e31}
+#data-sources-custom-error:empty{display:none}
+#data-sources-custom-form button{justify-self:end}
+.data-sources-footer{padding:0 14px 12px;border-top:1px solid #d5e5f0;flex-shrink:0;background:#fafdff}
+.data-sources-footer .omics-source-connection-note{margin:5px 0}
+.data-sources-footer .omics-source-setting-actions{margin-top:8px}
+@media(max-height:500px){
+  #data-sources-dialog{max-height:96dvh}
+  .data-sources-footer{padding-bottom:6px}
+  .data-sources-footer .omics-source-setting-hint,.data-sources-footer .omics-source-connection-note{margin:3px 0;font-size:10px}
+  .data-sources-heading{padding:6px 12px}
+}
+
+.data-sources-selection-tools{display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 3px}
+.data-sources-selection-tools .text-button{padding:2px 5px;font-size:10px;font-weight:650}
+.data-sources-selection-tools .text-button:disabled{text-decoration:none;cursor:default}
+
+/* R065: matched control geometry and optical text alignment in both agents'
+   shared Data sources dialog, including the custom-source form. */
+#data-sources-dialog{user-select:none;-webkit-user-select:none;caret-color:transparent}
+#data-sources-dialog button{line-height:1.2}
+#data-sources-dialog .data-sources-button-label{display:block;line-height:1.2}
+#data-sources-dialog .data-sources-heading h2{line-height:1.25}
+#data-sources-dialog #data-sources-agent{line-height:1.35}
+#data-sources-dialog .omics-source-setting-row,#data-sources-dialog .omics-source-setting-modes label{line-height:1.35}
+#data-sources-dialog .omics-source-setting-row input,#data-sources-dialog .omics-source-setting-modes input{margin:0;align-self:center}
+#data-sources-dialog .omics-source-setting-actions button{display:inline-flex;align-items:center;justify-content:center;height:36px;padding-block:0;line-height:1.2;flex:none}
+#data-sources-dialog #data-sources-apply .data-sources-button-label{transform:translateY(-2px)}
+#data-sources-dialog .data-sources-add{display:flex;align-items:center;justify-content:flex-start;min-height:32px;padding-block:0}
+#data-sources-dialog .data-sources-selection-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:20px;padding-block:0}
+#data-sources-custom-form button{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding-block:0}
+#data-sources-custom-form input{user-select:text;-webkit-user-select:text;caret-color:auto;cursor:text;line-height:1.35}
+#data-sources-custom-form select{caret-color:transparent;line-height:1.35}
+
+/* R068: approved blue / lavender mode distinction, confined to the toolbar.
+   Geometry, both equal-width agent buttons, and the shared Analyze/meter
+   styling are preserved. The existing mode class drives both workspaces
+   and their respective results views. */
+.topbar{
+  --toolbar-mode-surface:#e5f1f9;
+  --toolbar-mode-accent:#a8cbe3;
+  --toolbar-mode-border:#80accb;
+  --toolbar-mode-active-top:#c9e6f6;
+  --toolbar-mode-active-bottom:#a9cfe7;
+  --toolbar-mode-hover:#e1eff8;
+  --toolbar-mode-divider:#91b9d1;
+  background:var(--toolbar-mode-surface);
+  border-bottom-color:var(--toolbar-mode-accent);
+  box-shadow:inset 0 -1px 0 var(--toolbar-mode-accent);
+}
+.agent-omics .topbar{
+  --toolbar-mode-surface:#f0ebf8;
+  --toolbar-mode-accent:#c2b3dc;
+  --toolbar-mode-border:#a899c5;
+  --toolbar-mode-active-top:#e2d9f1;
+  --toolbar-mode-active-bottom:#bfb0df;
+  --toolbar-mode-hover:#ebe4f5;
+  --toolbar-mode-divider:#b6a8ce;
+  --toolbar-separator:#d1c7e4;
+}
+.topbar .agent-switch{
+  border-color:var(--toolbar-mode-border);
+  background:#f7fafc;
+}
+.topbar .agent-switch::before{background:var(--toolbar-mode-divider)}
+.topbar .agent-switch button[aria-pressed=true]{
+  background:linear-gradient(var(--toolbar-mode-active-top),var(--toolbar-mode-active-bottom));
+}
+.topbar .agent-switch button:hover:not([aria-pressed=true]){background:var(--toolbar-mode-hover)}
+.agent-omics .topbar .agent-back-arrow{border-right-color:#a193c2;color:#524473}
+
+/* Account belongs to the single shared token group. Give the profile an
+   independent fixed track, instead of widening or shifting the toolbar. */
+.topbar .token-toolbar-section{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 28px;
+  align-items:center;
+  gap:8px;
+}
+.topbar .claude-profile{
+  box-sizing:border-box;
+  width:28px;height:28px;min-width:28px;min-height:28px;
+  display:grid;place-items:center;
+  padding:0;margin:0;
+  color:#32546e;background:#f7fafc;
+  border:1px solid var(--toolbar-mode-border);
+  border-radius:6px;line-height:0;
+  user-select:none;caret-color:transparent;cursor:pointer;
+}
+.topbar .claude-profile svg{display:block;width:19px;height:19px;pointer-events:none}
+.topbar .claude-profile:hover{background:var(--toolbar-mode-hover);border-color:#617f9d}
+.topbar .claude-profile:focus-visible{outline:2px solid #337bac;outline-offset:1px}
+
+/* R069: approved option 1, each toolbar function in its own panel.
+   Keep the existing weighted tracks, controls and underlying mode logic.
+   Six frames at desktop: navigation, add, loaded files, analyze, saved
+   searches, and shared token/account. All legacy inter-panel divider
+   lines are intentionally suppressed; the mode-switch divider stays. */
+.topbar{
+  --toolbar-module-bg:#eef7fc;
+  --toolbar-module-line:#b8d1e1;
+  --toolbar-module-height:32px;
+  padding-block:3px;
+  user-select:none;
+  caret-color:transparent;
+}
+.agent-omics .topbar{
+  --toolbar-module-bg:#f8f5fc;
+  --toolbar-module-line:#cfc1e4;
+}
+.topbar .searches-toolbar{
+  grid-template-columns:clamp(290px,22vw,422px) minmax(0,1fr);
+  column-gap:5px;
+}
+.topbar .searches-divider{display:none!important}
+.topbar .toolbar-sections{
+  --toolbar-gap:5px;
+  grid-column:2;
+}
+/* ID-specific overrides supersede the earlier divider pseudo-elements. */
+.topbar .toolbar-sections > :is(#slots,#omics-slots)::before,
+.topbar .toolbar-sections > .token-toolbar-section::before,
+.topbar :is(#files-chooser,#omics-files-chooser)::before,
+.topbar :is(#analyze,#omics-analyze)::before{
+  content:none;display:none;
+}
+.topbar .toolbar-module,
+.topbar .toolbar-sections > :is(#slots,#omics-slots,.token-toolbar-section){
+  box-sizing:border-box;
+  min-width:0;
+  height:var(--toolbar-module-height);
+  min-height:var(--toolbar-module-height);
+  max-height:var(--toolbar-module-height);
+  padding:1px 3px;
+  border:1px solid var(--toolbar-module-line);
+  border-radius:5px;
+  background:var(--toolbar-module-bg);
+}
+.topbar .agent-nav{
+  grid-template-columns:60px minmax(0,1fr);
+  gap:4px;
+  padding-inline:3px;
+  max-width:none;
+}
+.topbar .toolbar-action-module{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.topbar .toolbar-action-module > button{
+  width:100%;
+  min-width:0;
+  height:var(--toolbar-control-height);
+  min-height:var(--toolbar-control-height);
+  max-height:var(--toolbar-control-height);
+  font-size:11px;
+}
+.topbar :is(#files-chooser,#omics-files-chooser),
+.topbar .toolbar-sections > :is(#slots,#omics-slots){
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.topbar :is(#files-chooser,#omics-files-chooser) > button,
+.topbar :is(#slots,#omics-slots) > .slots-toggle{width:100%;min-width:0;}
+.topbar .token-toolbar-section{gap:5px;}
+/* Both modes share panel dimensions, padding, icon sizes, and the same
+   ready/idle green Analyze button. Only the surfaces change hue. */
+.agent-omics .topbar :is(#add-files,#omics-add-files,#files-toggle,#omics-files-toggle,#slots-toggle,#omics-slots-toggle):hover,
+.agent-omics .topbar :is(#files-toggle,#omics-files-toggle,#slots-toggle,#omics-slots-toggle)[aria-expanded="true"]{
+  background:#e4dcf0;
+  border-color:#c3b4dc;
+}
+@media(min-width:1101px) and (max-width:1320px){
+  .topbar .searches-toolbar{grid-template-columns:285px minmax(0,1fr);}
+}
+@media(max-width:1100px){
+  .topbar .searches-toolbar{grid-template-columns:minmax(0,1fr);row-gap:5px;}
+  .topbar .agent-nav{max-width:422px;}
+  .topbar .toolbar-sections{grid-column:1/-1;}
+}
+@media(max-width:540px){
+  .topbar .agent-nav{grid-template-columns:52px minmax(0,1fr);}
+  .topbar .toolbar-module,
+  .topbar .toolbar-sections > :is(#slots,#omics-slots,.token-toolbar-section){padding-inline:1px;}
+  .topbar .toolbar-action-module > button{font-size:10px;}
+  .topbar :is(#files-toggle,#omics-files-toggle,#slots-toggle,#omics-slots-toggle){padding-inline:1px;gap:3px;}
+  .topbar :is(#files-toggle,#omics-files-toggle,#slots-toggle,#omics-slots-toggle) .toolbar-chevron{width:10px;height:10px;}
+}
+
+/* R070: four panels, with a single uninterrupted frame for file input,
+   loaded files and analysis. Reduce the full desktop toolbar by exactly
+   10% (40 -> 36px). A green fill integrated into the group perimeter
+   replaces the double frame around Analyze; other inner boundaries use
+   flat fills and retain clear keyboard focus states. */
+.topbar{
+  --toolbar-control-height:24px;
+  --toolbar-module-height:28px;
+  --toolbar-meter-height:15px;
+  height:36px;
+  flex:0 0 36px;
+  padding-block:3px;
+}
+.topbar .agent-wordmark,
+.topbar .agent-mark,
+.topbar .agent-switch{height:var(--toolbar-control-height)}
+.topbar .agent-switch{
+  border:0;
+  border-radius:4px;
+  background:#f7fafc;
+}
+.topbar .agent-back-arrow{height:17px}
+.topbar .file-actions.toolbar-file-module{
+  display:grid;
+  grid-template-columns:minmax(0,.66fr) minmax(0,1fr) minmax(0,.66fr);
+  gap:0;
+  align-items:stretch;
+  padding:0;
+  border:1px solid var(--toolbar-module-line);
+  border-radius:5px;
+  background:var(--toolbar-module-bg);
+}
+.topbar .toolbar-file-module > .toolbar-action-module,
+.topbar .toolbar-file-module > :is(#files-chooser,#omics-files-chooser){
+  height:100%;
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files,#files-toggle,#omics-files-toggle){
+  border:0;
+  border-radius:3px;
+}
+.topbar .toolbar-file-module > :is(#files-chooser,#omics-files-chooser){
+  /* A single, short, internal seam separates the two file actions.
+     It is not a second outer frame. */
+  position:relative;
+}
+.topbar .toolbar-file-module > :is(#files-chooser,#omics-files-chooser)::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  bottom:5px;
+  left:0;
+  width:1px;
+  background:var(--toolbar-module-line);
+  pointer-events:none;
+}
+.topbar .toolbar-file-module :is(#analyze,#omics-analyze){
+  /* Fill the final cell flush with the group's inside edge. No inner
+     stroke, no white inset ring, and no competing rounded outline. */
+  border:0;
+  border-radius:0 4px 4px 0;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  box-shadow:none;
+}
+/* Focus remains visible inside the shared perimeter without expanding
+   or moving the outer frame. */
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files,#files-toggle,#omics-files-toggle,#analyze,#omics-analyze):focus-visible{
+  outline:2px solid #337bac;
+  outline-offset:-2px;
+}
+.topbar :is(#slots-toggle,#omics-slots-toggle){
+  border:0;
+  border-radius:3px;
+}
+.topbar .claude-profile{
+  width:var(--toolbar-control-height);
+  min-width:var(--toolbar-control-height);
+  height:var(--toolbar-control-height);
+  min-height:var(--toolbar-control-height);
+  border:0;
+  background:transparent;
+  border-radius:3px;
+}
+.topbar .token-toolbar-section{
+  grid-template-columns:minmax(0,1fr) var(--toolbar-control-height);
+  gap:4px;
+}
+.topbar .claude-profile svg{width:18px;height:18px;}
+@media(max-width:1100px){
+  .topbar{height:auto;flex:0 0 auto;}
+}
+@media(max-width:540px){
+  .topbar .toolbar-file-module{grid-template-columns:minmax(0,.66fr) minmax(0,1fr) minmax(0,.66fr)}
+}
+
+/* R071: the Add files action lives in a permanent footer of the Loaded
+   files popup, after its independently scrolling list. Existing action
+   IDs still open the original, mode-specific native file pickers.
+   The main toolbar remains 36px tall, with more air between four frames. */
+.topbar .searches-toolbar{column-gap:12px}
+.topbar .toolbar-sections{
+  --toolbar-gap:12px;
+  grid-template-columns:minmax(0,1.66fr) minmax(0,1fr) minmax(0,1.2fr);
+}
+.topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){
+  grid-column:1;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+}
+.topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:2}
+.topbar .toolbar-sections > .token-toolbar-section{grid-column:3}
+.topbar .file-actions.toolbar-file-module{
+  grid-template-columns:minmax(0,1fr) minmax(0,.66fr);
+}
+.topbar .toolbar-file-module > :is(#files-chooser,#omics-files-chooser)::after{
+  content:none;display:none;
+}
+.topbar .toolbar-file-module :is(#files-toggle,#omics-files-toggle){
+  height:100%;
+  min-height:0;
+  max-height:none;
+  border-radius:4px 0 0 4px;
+}
+/* Footer is outside the scrollable tray, so adding files is always
+   available even after the list reaches its viewport-constrained height. */
+:is(#files-popup,#omics-files-popup) > .file-tray{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+}
+:is(#files-popup,#omics-files-popup) > .files-menu-footer{
+  flex:0 0 auto;
+  padding:0 7px 7px;
+  background:#fff;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  box-sizing:border-box;
+  width:100%;
+  height:32px;
+  min-height:32px;
+  max-height:none;
+  margin:0;
+  padding:0 12px;
+  border:1px solid var(--toolbar-module-line);
+  border-radius:5px;
+  background:linear-gradient(#fff,var(--toolbar-module-bg));
+  color:#173955;
+  font-size:11px;
+  font-weight:650;
+  line-height:1;
+  user-select:none;
+  caret-color:transparent;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add svg{
+  display:block;
+  width:13px;
+  height:13px;
+  flex:0 0 13px;
+  pointer-events:none;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add:hover{
+  background:var(--toolbar-mode-hover);
+  border-color:var(--toolbar-mode-border);
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add:focus-visible{
+  outline:2px solid #337bac;
+  outline-offset:-2px;
+}
+@media(max-width:820px){
+  .topbar .toolbar-sections{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px;--toolbar-gap:12px}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:1/-1}
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:2}
+}
+
+/* R072: full-bleed active menu surfaces, a truly centered Add files
+   caption, and a distinct single-outline Analyze button. The file
+   controls remain adjacent on the same logical track (5px separation
+   versus 12px between unrelated toolbar groups). No nested frames. */
+.topbar .toolbar-sections > :is(#slots,#omics-slots){
+  padding:0;
+}
+.topbar .toolbar-sections > :is(#slots,#omics-slots) > .slots-toggle{
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  margin:0;
+  border:0;
+  border-radius:4px;
+}
+/* The containing file group is now a transparent layout track: its
+   individual Loaded files and Analyze controls each have one perimeter.
+   The short gap visually associates them without resembling a meter. */
+.topbar .file-actions.toolbar-file-module{
+  background:transparent;
+  border:0;
+  padding:0;
+  gap:5px;
+  border-radius:0;
+}
+.topbar .toolbar-file-module > :is(#files-chooser,#omics-files-chooser){
+  height:100%;
+  padding:0;
+  border:1px solid var(--toolbar-module-line);
+  border-radius:5px;
+  background:var(--toolbar-module-bg);
+}
+.topbar .toolbar-file-module :is(#files-toggle,#omics-files-toggle){
+  margin:0;
+  border-radius:4px;
+}
+.topbar .toolbar-file-module :is(#analyze,#omics-analyze){
+  height:100%;
+  margin:0;
+  border:1px solid #90bda5;
+  border-radius:5px;
+  box-shadow:inset 0 1px 0 #ffffff66;
+}
+.topbar .toolbar-file-module :is(#analyze,#omics-analyze):not(:disabled):hover{
+  border-color:#7ba98f;
+}
+.topbar .toolbar-file-module :is(#analyze,#omics-analyze).is-ready:not(:disabled){
+  border-color:#2d8d5d;
+}
+.topbar .toolbar-file-module :is(#analyze,#omics-analyze).is-ready:not(:disabled):hover{
+  border-color:#24794d;
+}
+/* The caption itself, rather than the asymmetric icon+caption unit, is
+   centered horizontally. An invisible equal-width trailing track
+   balances the leading plus. The supplied magnified screenshot showed
+   the glyph ink slightly high, so shift both visible children down 1px. */
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add{
+  display:grid;
+  grid-template-columns:13px max-content 13px;
+  grid-template-rows:1fr;
+  column-gap:5px;
+  align-items:center;
+  justify-content:center;
+  padding:0 12px;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add::after{
+  content:"";
+  display:block;
+  width:13px;
+  height:13px;
+  pointer-events:none;
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add > :is(svg,span){
+  align-self:center;
+  justify-self:center;
+  transform:translateY(1px);
+}
+.topbar .toolbar-file-module :is(#add-files,#omics-add-files).files-menu-add > span{
+  display:block;
+  text-align:center;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* R073: leave cSTAR freestanding and replace the framed segmented
+   selector with two independent, equal-width, single-outline buttons.
+   Their shared layout track is transparent, not an enclosing panel.
+   Match the existing Analyze silhouette (28px height, 5px radius).
+   Preserve the active mode's hue and the active-report back affordance. */
+.topbar .agent-nav{
+  grid-template-columns:60px minmax(0,1fr);
+  gap:8px;
+  height:var(--toolbar-module-height);
+  min-height:var(--toolbar-module-height);
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.topbar .agent-wordmark{
+  justify-content:flex-start;
+  height:var(--toolbar-module-height);
+  padding-left:6px;
+}
+.topbar .agent-mark{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:auto;
+  height:var(--toolbar-module-height);
+  text-align:left;
+}
+.topbar .agent-switch{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  gap:5px;
+  width:100%;
+  height:var(--toolbar-module-height);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.topbar .agent-switch::before{content:none;display:none}
+.topbar .agent-switch button:first-child{grid-column:1;grid-row:1}
+.topbar .agent-switch button+button{grid-column:2;grid-row:1}
+.topbar .agent-switch button{
+  box-sizing:border-box;
+  width:100%;
+  height:var(--toolbar-module-height);
+  min-width:0;
+  padding-block:0;
+  border:1px solid var(--toolbar-mode-border);
+  border-radius:5px;
+  background:linear-gradient(#fff,#f7fafc);
+  box-shadow:inset 0 1px 0 #ffffff66;
+  user-select:none;
+  caret-color:transparent;
+}
+.topbar .agent-switch button[aria-pressed=true]{
+  background:linear-gradient(var(--toolbar-mode-active-top),var(--toolbar-mode-active-bottom));
+  border-color:var(--toolbar-mode-border);
+  box-shadow:inset 0 1px 0 #ffffff66;
+}
+.topbar .agent-switch button:hover:not([aria-pressed=true]){
+  background:var(--toolbar-mode-hover);
+  border-color:var(--toolbar-mode-border);
+}
+.topbar .agent-switch button:focus-visible{outline:2px solid #1675ad;outline-offset:-2px}
+/* Keep both captions intact even with the report back arrow visible.
+   At desktop sizes this reserves slightly more navigation width only
+   where required; narrow layouts retain their original two-row flow. */
+@media(min-width:1321px){
+  .topbar .searches-toolbar{grid-template-columns:clamp(325px,22vw,422px) minmax(0,1fr)}
+}
+@media(min-width:1101px) and (max-width:1320px){
+  .topbar .searches-toolbar{grid-template-columns:305px minmax(0,1fr)}
+}
+@media(max-width:540px){
+  .topbar .agent-nav{grid-template-columns:52px minmax(0,1fr)}
+}
+
+/* R074: show that the loaded-file selection no longer matches the
+   prepared scientific analysis. The red file-removal confirmation
+   reuses the established task-action dialog in both agents. */
+.files-inputs-pending{color:#8e5e26;font-weight:650;}
+
+/* R075: source role, centered as one text group inside the existing card. */
+.omics-choice-label{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:1px}
+.omics-role-note{display:block;color:#6b7486;font-size:9px;font-weight:500;line-height:1.05}
+
+/* R076: approved full-width toolbar reference.
+   Independent mode buttons at left, Saved searches separated by two
+   flexible whitespace tracks, then an adjacent equal-width input/action
+   pair and the shared token/account group at the right. All controls
+   keep their R075 height, colors, focus states and popup anchors. */
+.topbar .file-actions.toolbar-file-module{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  gap:5px;
+}
+@media(min-width:1101px){
+  .topbar .searches-toolbar{column-gap:8px}
+  .topbar .toolbar-sections{
+    --toolbar-gap:8px;
+    grid-template-columns:
+      minmax(0,.965fr) minmax(150px,12.5vw)
+      minmax(0,1.035fr) minmax(290px,25.4vw) minmax(165px,16vw);
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:2;grid-row:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:4;grid-row:1}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:5;grid-row:1}
+}
+@media(min-width:1321px){
+  .topbar .searches-toolbar{
+    grid-template-columns:clamp(325px,22.45%,422px) minmax(0,1fr);
+  }
+}
+@media(min-width:821px) and (max-width:1100px){
+  .topbar .toolbar-sections{
+    --toolbar-gap:8px;
+    grid-template-columns:minmax(150px,1fr) minmax(290px,2.025fr) minmax(165px,1.28fr);
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1;grid-row:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:2;grid-row:1}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:3;grid-row:1}
+}
+@media(max-width:820px){
+  /* Compact screens: saved searches, file inputs and Analyze read
+     left-to-right/top-to-bottom, matching the desktop order. */
+  .topbar .toolbar-sections{
+    --toolbar-gap:8px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    row-gap:6px;
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1/-1;grid-row:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:1/-1;grid-row:2}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:1/-1;grid-row:3}
+}
+@media(min-width:581px) and (max-width:820px){
+  .topbar .toolbar-sections{
+    grid-template-columns:minmax(150px,1fr) minmax(290px,2.025fr);
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1;grid-row:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:2;grid-row:1}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:1/-1;grid-row:2}
+}
+
+/* R077: a single shared width for the five marked toolbar buttons.
+   Visible outer perimeters (not inner content boxes) are equal. The
+   two mode buttons and the two file-action buttons use the same gap.
+   The two long desktop whitespace tracks each own one centered rule. */
+.topbar{
+  --toolbar-button-width:clamp(150px,11vw,230px);
+  --toolbar-wordmark-width:60px;
+  --toolbar-nav-gap:8px;
+  --toolbar-button-gap:5px;
+  --toolbar-files-width:calc(var(--toolbar-button-width) + var(--toolbar-button-width) + var(--toolbar-button-gap));
+  --toolbar-nav-width:calc(var(--toolbar-wordmark-width) + var(--toolbar-nav-gap) + var(--toolbar-files-width));
+}
+.topbar .agent-nav{
+  width:var(--toolbar-nav-width);
+  max-width:none;
+  grid-template-columns:var(--toolbar-wordmark-width) var(--toolbar-files-width);
+  gap:var(--toolbar-nav-gap);
+}
+.topbar .agent-switch{
+  grid-template-columns:repeat(2,var(--toolbar-button-width));
+  gap:var(--toolbar-button-gap);
+}
+.topbar .toolbar-sections > :is(#slots,#omics-slots){
+  width:var(--toolbar-button-width);
+}
+.topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){
+  width:var(--toolbar-files-width);
+}
+.topbar .file-actions.toolbar-file-module{
+  grid-template-columns:repeat(2,var(--toolbar-button-width));
+  gap:var(--toolbar-button-gap);
+}
+@media(min-width:1101px){
+  .topbar .searches-toolbar{
+    grid-template-columns:var(--toolbar-nav-width) minmax(0,1fr);
+    column-gap:8px;
+  }
+  .topbar .toolbar-sections{
+    grid-template-columns:
+      minmax(0,1fr) var(--toolbar-button-width)
+      minmax(0,1fr) var(--toolbar-files-width) minmax(165px,16vw);
+  }
+  .topbar .toolbar-sections::before,
+  .topbar .toolbar-sections::after{
+    content:"";
+    grid-row:1;
+    align-self:center;
+    justify-self:center;
+    width:1px;
+    height:var(--toolbar-control-height);
+    background:var(--toolbar-separator);
+    pointer-events:none;
+  }
+  .topbar .toolbar-sections::before{grid-column:1}
+  .topbar .toolbar-sections::after{grid-column:3}
+}
+@media(min-width:821px) and (max-width:1100px){
+  .topbar{--toolbar-button-width:clamp(150px,18vw,200px)}
+  .topbar .toolbar-sections{
+    grid-template-columns:var(--toolbar-button-width) minmax(0,1fr)
+      var(--toolbar-files-width) minmax(165px,1.28fr);
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:3}
+  .topbar .toolbar-sections > .token-toolbar-section{grid-column:4}
+}
+@media(min-width:581px) and (max-width:820px){
+  .topbar{--toolbar-button-width:clamp(150px,calc((100vw - 45px) / 3),200px)}
+  .topbar .toolbar-sections{
+    grid-template-columns:var(--toolbar-button-width) minmax(0,1fr) var(--toolbar-files-width);
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots){grid-column:1}
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){grid-column:3}
+}
+@media(max-width:580px){
+  .topbar{
+    --toolbar-wordmark-width:52px;
+    --toolbar-button-width:min(200px,calc(50vw - 40.5px));
+  }
+  .topbar .toolbar-sections > :is(#slots,#omics-slots),
+  .topbar .toolbar-sections > :is(#files-panel,#omics-files-panel){
+    justify-self:center;
+  }
+  .topbar .agent-switch button{padding-inline:4px;font-size:10px}
+}
+
+/* R078: use the accepted 5px mode-button gap everywhere along the
+   horizontal toolbar. In particular, Analyze and the token/account
+   panel now have the same clear distance as Loaded files and Analyze.
+   Keep the two desktop spacer tracks equal; their centered rules
+   consequently bracket Saved searches at equal distances. */
+.topbar .toolbar-sections{
+  column-gap:var(--toolbar-button-gap);
+}
+@media(min-width:1101px){
+  .topbar .searches-toolbar{
+    column-gap:var(--toolbar-button-gap);
+  }
+  .topbar .toolbar-sections{
+    grid-template-columns:
+      minmax(0,1fr) var(--toolbar-button-width)
+      minmax(0,1fr) var(--toolbar-files-width) minmax(165px,16vw);
+  }
+}
+
+/* R080: the profile badge is an overlay, not another toolbar track.
+   Its status is shared across Research and Omics, independently of hue. */
+:is(.claude-profile,.claude-status-chip)[data-connection-status="disconnected"] {
+  --claude-state-color:#9aa8b2;--claude-state-bg:#edf1f4;--claude-state-ink:#536776;
+}
+:is(.claude-profile,.claude-status-chip)[data-connection-status="connecting"] {
+  --claude-state-color:#d5a334;--claude-state-bg:#fdf4d9;--claude-state-ink:#916c24;
+}
+:is(.claude-profile,.claude-status-chip)[data-connection-status="connected"] {
+  --claude-state-color:#39965c;--claude-state-bg:#e1f3e7;--claude-state-ink:#287a49;
+}
+:is(.claude-profile,.claude-status-chip)[data-connection-status="error"] {
+  --claude-state-color:#c94c4c;--claude-state-bg:#fbe7e7;--claude-state-ink:#a43d3d;
+}
+.topbar .claude-profile{position:relative}
+.claude-profile-indicator{
+  position:absolute;right:1px;bottom:1px;
+  width:9px;height:9px;border-radius:50%;
+  border:1.5px solid var(--toolbar-module-bg,#fff);
+  background:var(--claude-state-color,#9aa8b2);
+  pointer-events:none;
+}
+#claude-connection-dialog{width:min(420px,calc(100vw - 24px));max-height:86dvh;overflow:auto;caret-color:transparent}
+#claude-connection-dialog .claude-connection-heading{padding:10px 15px;min-height:44px}
+#claude-connection-dialog .claude-connection-heading h2{margin:0;font-size:16px;line-height:1.2}
+.claude-connection-body{padding:12px 15px 10px}
+.claude-connection-details{margin:0 0 9px}
+.claude-connection-details>div{
+  min-height:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #e0eaf0
+}
+.claude-connection-details>div:last-child{border-bottom:0}
+.claude-connection-details dt,.claude-connection-details dd{margin:0;font-size:12px;line-height:1.35}
+.claude-connection-details dt{color:#506b80;font-weight:600}
+.claude-connection-details dd{justify-self:end;text-align:right;font-weight:650;overflow-wrap:anywhere;min-width:0}
+.claude-status-chip{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:22px;padding:3px 8px;
+  border-radius:4px;background:var(--claude-state-bg,#edf1f4);color:var(--claude-state-ink,#536776);
+  font-size:11px;font-weight:650;line-height:1.2;white-space:nowrap
+}
+.claude-status-dot{width:8px;height:8px;border-radius:50%;background:var(--claude-state-color,#9aa8b2);flex:none}
+.claude-connection-note{
+  padding:10px 11px;background:#edf6fb;border:1px solid #d5e5ee;border-radius:5px;color:#49677b;
+  font-size:11.5px;line-height:1.5
+}
+.claude-connection-note p,.claude-disconnect-confirm p{margin:0}
+#claude-console-link{display:inline-block;margin-top:6px;color:#246b9c;text-decoration:underline;text-underline-offset:2px}
+.claude-connection-footer{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;
+  padding:10px 15px;border-top:1px solid #e1eaf1
+}
+.claude-connection-footer button,.claude-confirm-actions button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  padding:0 12px;line-height:1.2;white-space:nowrap;caret-color:transparent
+}
+.claude-disconnect-confirm{margin-top:9px;padding:9px 10px;border:1px solid #e6c6c6;background:#fff2f2;border-radius:5px;font-size:11.5px;line-height:1.5}
+.claude-confirm-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px;flex-wrap:wrap}
+.claude-confirm-actions .danger{color:#fff;background:#b84b4b;border:1px solid #a84242;border-radius:7px;font-size:11px;font-weight:650}
+.claude-confirm-actions .danger:hover{background:#a53e3e}
+
+/* R081: independent identity and execution states. Blue indicates a verified
+   identity, never an available model. The toolbar dot remains the API state. */
+.claude-status-chip[data-account-status="signed-out"]{
+  --claude-state-color:#9aa8b2;--claude-state-bg:#edf1f4;--claude-state-ink:#536776
+}
+.claude-status-chip[data-account-status="checking"]{
+  --claude-state-color:#d5a334;--claude-state-bg:#fdf4d9;--claude-state-ink:#916c24
+}
+.claude-status-chip[data-account-status="signed-in"]{
+  --claude-state-color:#3b84b6;--claude-state-bg:#e1f1fb;--claude-state-ink:#266c9a
+}
+.claude-status-chip[data-account-status="error"]{
+  --claude-state-color:#c94c4c;--claude-state-bg:#fbe7e7;--claude-state-ink:#a43d3d
+}
+.topbar .claude-profile[data-account-status="signed-in"] > svg{color:#2676ac}
+#claude-connection-dialog{width:min(475px,calc(100vw - 24px))}
+.claude-connection-body{display:grid;gap:10px;padding:12px 15px}
+.claude-connection-section{border:1px solid #c1d6e2;border-radius:6px;overflow:hidden;background:#fff}
+.claude-connection-section h3{display:flex;align-items:center;gap:7px;min-height:31px;margin:0;padding:5px 10px;
+  background:linear-gradient(180deg,#e7f3fa,#c7e1f2);border-bottom:1px solid #bfd4e1;color:#204a65;font-size:12px;font-weight:650;line-height:1.25}
+.claude-connection-section h3 svg{width:16px;height:16px;flex:none}
+.claude-section-content{padding:5px 10px 10px}
+.claude-section-content .claude-connection-details{margin:0 0 7px}
+.claude-section-note{font-size:11.5px;line-height:1.5;color:#506b80;margin:0 0 9px}
+.claude-section-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap
+}
+#claude-connection-dialog .claude-section-actions :is(a,button){
+  min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 9px;white-space:nowrap;line-height:1.2;font-size:11px;font-weight:650;caret-color:transparent
+}
+#claude-connection-dialog .claude-section-actions #claude-console-link{margin:0;text-decoration:none}
+#claude-connection-dialog .claude-section-actions .claude-external-action{
+  margin-right:auto;color:#286c96;border:1px solid transparent;border-radius:5px;text-decoration:none;padding-inline:0
+}
+#claude-connection-dialog .claude-section-actions .claude-external-action:hover{text-decoration:underline}
+.claude-signin-action{
+  background:linear-gradient(180deg,#e8f4fc,#c6e2f1);border:1px solid #9dbed0;border-radius:6px;color:#234c68;text-decoration:none
+}
+.claude-signin-action:hover{background:#d6eaf7}
+#claude-connection-dialog .claude-connection-note{margin:0}
+#claude-connection-dialog :is(a,button):focus-visible{outline:2px solid #1675ad;outline-offset:2px}

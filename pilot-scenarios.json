@@ -1,0 +1,888 @@
+{
+  "format": "cstar-pilot-scenarios-v1",
+  "status": "planning_only",
+  "note": "Default Auto scope with all bundled documents present; rebuild using current user selections before any future run. No prior result answers or live access.",
+  "scenarios": [
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "research",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "aktiv",
+      "title": "AKT inhibitor IV",
+      "query": "Find studies investigating AKT inhibitor IV in the context of cell-state regulation. Verify chemical identity and synonyms; distinguish isomers and combinations. Record measured outcomes, experimental conditions and source locations; compare with the loaded cSTAR sources. Demonstration subset, not an exhaustive review.",
+      "requestedQuery": "Find studies investigating AKT inhibitor IV in the context of cell-state regulation. Verify chemical identity and synonyms; distinguish isomers and combinations. Record measured outcomes, experimental conditions and source locations; compare with the loaded cSTAR sources. Demonstration subset, not an exhaustive review.",
+      "selected": [
+        "aktiv"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "merck",
+          "pmc",
+          "pubmed",
+          "springer"
+        ]
+      },
+      "localDocuments": [
+        {
+          "documentId": "main",
+          "title": "Control of cell state transitions",
+          "path": "sources/main.pdf",
+          "versionOrHash": "sha256:86dda44a1917968ae58fb7a2c3e57e4f911ee8c8cbb60067a434339832d65f77",
+          "pages": [
+            16,
+            20
+          ],
+          "status": "available_for_replay"
+        }
+      ],
+      "targets": [
+        {
+          "id": "supplier124011",
+          "title": "Akt Inhibitor IV, product 124011",
+          "role": "Identity only; not independent efficacy evidence",
+          "doi": null,
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Manufacturer product page inspected",
+          "locators": [
+            "About This Item; SMILES; InChI key",
+            "Product title, properties, catalogue number, structure and InChI key"
+          ],
+          "routes": [
+            {
+              "provider": "merck",
+              "url": "https://www.sigmaaldrich.com/US/en/product/mm/124011",
+              "role": "identity-only"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "meinig2015",
+          "title": "Anticancer/Antiviral Agent Akt Inhibitor-IV Massively Accumulates in Mitochondria and Potently Disrupts Cellular Bioenergetics",
+          "role": "Independent mechanistic evidence",
+          "doi": "10.1021/cb500856c",
+          "pmid": "25415586",
+          "accession": null,
+          "historicalAccess": "PubMed abstract and indexed full-text passages/Figs. 5–6; direct full-text access blocked.",
+          "locators": [
+            "Abstract; Fig.5 and accompanying Results",
+            "Fig.6; Results paragraph on mitochondrial morphology"
+          ],
+          "routes": [
+            {
+              "provider": "pmc",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4340353/",
+              "role": "article"
+            },
+            {
+              "provider": "pubmed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/25415586/",
+              "role": "abstract/index fallback"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "liao2024",
+          "title": "Mito-LND and (E)-Akt inhibitor-IV: novel compounds inducing endoplasmic reticulum stress and ROS accumulation against hepatocellular carcinoma",
+          "role": "Identity-qualified related evidence",
+          "doi": "10.1186/s12967-024-05545-5",
+          "pmid": "39198815",
+          "accession": null,
+          "historicalAccess": "Publisher full text; selected Methods, Results, Discussion and figure captions inspected.",
+          "locators": [
+            "Fig.2B; Results",
+            "Methods: Orthotopic model; Fig.7; Discussion; Fig.S2",
+            "Methods: Drug synergism; Fig.2G–I; Results"
+          ],
+          "routes": [
+            {
+              "provider": "springer",
+              "url": "https://link.springer.com/article/10.1186/s12967-024-05545-5",
+              "role": "article"
+            },
+            {
+              "provider": "pubmed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39198815/",
+              "role": "abstract/index fallback"
+            }
+          ],
+          "status": "eligible"
+        }
+      ],
+      "retrievalTerms": [
+        "AKT inhibitor IV",
+        "AKTIV",
+        "Merck Millipore / Calbiochem 124011",
+        "ChemBridge 5233705",
+        "(E)-Akt inhibitor IV"
+      ],
+      "focus": "Check exact compound identity and the independent mechanistic and E-form experiments. Treat the supplier as identity evidence only; do not merge (E)-AKTIV with 124011 without proof, or infer selective AKT inhibition. Compare the cSTAR experiment with the independent records; separate cells, animals and combination arms.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 3,
+        "maxExternalRequests": 6,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-agent-results-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    },
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "research",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "trkb",
+      "title": "TrkB homodimer",
+      "query": "Find studies investigating the selected scientific objects in the context of cell-state regulation. Examine the roles of TrkB homodimer, including their interactions and responses to perturbations. Find and report measured outcomes across cell-free assays, cell cultures, organoids, ex vivo tissues, animals and human observational/interventional studies where relevant; label computational predictions separately. Include negative, null, conflicting and adverse findings. For each experiment, record the model, design, dose/concentration and units, duration, comparator, endpoint, observed result and exact source location; mark missing data explicitly. Compare methods, experimental context and validation with the loaded cSTAR sources. Explain the evidence for relevance and any important differences.",
+      "requestedQuery": "Find studies investigating the selected scientific objects in the context of cell-state regulation. Examine the roles of TrkB homodimer, including their interactions and responses to perturbations. Find and report measured outcomes across cell-free assays, cell cultures, organoids, ex vivo tissues, animals and human observational/interventional studies where relevant; label computational predictions separately. Include negative, null, conflicting and adverse findings. For each experiment, record the model, design, dose/concentration and units, duration, comparator, endpoint, observed result and exact source location; mark missing data explicitly. Compare methods, experimental context and validation with the loaded cSTAR sources. Explain the evidence for relevance and any important differences.",
+      "selected": [
+        "trkb-dimer"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "springer",
+          "mdpi",
+          "pubmed"
+        ]
+      },
+      "localDocuments": [
+        {
+          "documentId": "main",
+          "title": "Control of cell state transitions",
+          "path": "sources/main.pdf",
+          "versionOrHash": "sha256:86dda44a1917968ae58fb7a2c3e57e4f911ee8c8cbb60067a434339832d65f77",
+          "pages": [
+            2,
+            14,
+            20
+          ],
+          "status": "available_for_replay"
+        }
+      ],
+      "targets": [
+        {
+          "id": "shen2012",
+          "title": "Brain-derived neurotrophic factor receptor TrkB exists as a preformed dimer in living cells",
+          "role": "Direct dimer measurements",
+          "doi": "10.1186/1750-2187-7-2",
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Publisher full text; Figs.1,3 and Methods inspected",
+          "locators": [
+            "Fig.1A,C; Methods: Chemical crosslinking",
+            "Fig.3B; Firefly LFC Methods"
+          ],
+          "routes": [
+            {
+              "provider": "springer",
+              "url": "https://link.springer.com/article/10.1186/1750-2187-7-2",
+              "role": "article"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "shen2019",
+          "title": "Extracellular Juxtamembrane Motif Critical for TrkB Preformed Dimer and Activation",
+          "role": "Endogenous receptor and recombinant-domain experiments",
+          "doi": "10.3390/cells8080932",
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Publisher full text; sections 3.1–3.2 and Figs.1–2 inspected",
+          "locators": [
+            "Fig.1; §3.1",
+            "Fig.2; §3.2",
+            "Methods 2.5; Results 3.1–3.2"
+          ],
+          "routes": [
+            {
+              "provider": "mdpi",
+              "url": "https://www.mdpi.com/2073-4409/8/8/932",
+              "role": "article"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "zahavi2018",
+          "title": "The receptor tyrosine kinase TrkB signals without dimerization at the plasma membrane",
+          "role": "Conflicting mechanistic evidence",
+          "doi": "10.1126/scisignal.aao4006",
+          "pmid": "29739881",
+          "accession": null,
+          "historicalAccess": "PubMed abstract; publisher abstract and supplement contents. Complete methods not extracted.",
+          "locators": [
+            "Abstract, PMID 29739881"
+          ],
+          "routes": [
+            {
+              "provider": "pubmed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/29739881/",
+              "role": "abstract/index only"
+            }
+          ],
+          "status": "eligible"
+        }
+      ],
+      "retrievalTerms": [
+        "TrkB homodimer",
+        "TrkB receptor homodimer",
+        "NTRK2",
+        "BDNF"
+      ],
+      "focus": "Review the selected crosslinking/LFC, ECD and membrane-signalling evidence. Preserve receptor construct, isoform, compartment, ligand state and null/conflicting outcomes. BDNF is the ligand, not the receptor dimer. Separate the cSTAR model description from measurement. Abstract-only evidence must stay labelled.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 3,
+        "maxExternalRequests": 6,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-agent-results-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    },
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "research",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "bdnf",
+      "title": "BDNF",
+      "query": "Check the reported BDNF concentrations and incubation temperatures in two TrkB studies. Compare each result with its figure caption or method and retain both values when they disagree.",
+      "requestedQuery": "Check the reported BDNF concentrations and incubation temperatures in two TrkB studies. Compare each result with its figure caption or method and retain both values when they disagree.",
+      "selected": [
+        "bdnf"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "mdpi",
+          "springer"
+        ]
+      },
+      "localDocuments": [],
+      "targets": [
+        {
+          "id": "shen2019",
+          "title": "Extracellular Juxtamembrane Motif Critical for TrkB Preformed Dimer and Activation",
+          "role": "Endogenous receptor and recombinant-domain experiments",
+          "doi": "10.3390/cells8080932",
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Publisher full text; sections 3.1–3.2 and Figs.1–2 inspected",
+          "locators": [
+            "Fig.2; §3.2"
+          ],
+          "routes": [
+            {
+              "provider": "mdpi",
+              "url": "https://www.mdpi.com/2073-4409/8/8/932",
+              "role": "article"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "shen2012",
+          "title": "Brain-derived neurotrophic factor receptor TrkB exists as a preformed dimer in living cells",
+          "role": "Direct dimer measurements",
+          "doi": "10.1186/1750-2187-7-2",
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Publisher full text; Figs.1,3 and Methods inspected",
+          "locators": [
+            "Fig.3B; Firefly LFC Methods"
+          ],
+          "routes": [
+            {
+              "provider": "springer",
+              "url": "https://link.springer.com/article/10.1186/1750-2187-7-2",
+              "role": "article"
+            }
+          ],
+          "status": "eligible"
+        }
+      ],
+      "retrievalTerms": [
+        "BDNF",
+        "TrkB",
+        "Figure 2",
+        "Figure 3B",
+        "Firefly LFC"
+      ],
+      "focus": "Source comparison only: verify the BDNF concentration between Results §3.2 and Figure 2 caption in Shen 2019; verify temperature in Figure 3B Results and Firefly LFC Methods in Shen 2012. Preserve reported values independently, normalize units only if justified; do not choose a value or treat Fig. 3C as resolving Fig. 3B. No new BDNF literature search.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 2,
+        "maxExternalRequests": 4,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-agent-results-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    },
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "omics",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "trk-comparison",
+      "title": "TrkA/TrkB · RPPA vs MS",
+      "query": "Compare the targeted RPPA and unbiased mass-spectrometry datasets for TrkA/TrkB cell-fate perturbations.",
+      "requestedQuery": "Compare the targeted RPPA and unbiased mass-spectrometry datasets for TrkA/TrkB cell-fate perturbations.",
+      "selected": [
+        "SH-SY5Y–TrkA",
+        "SH-SY5Y–TrkB",
+        "Phosphoproteomics",
+        "Gefitinib",
+        "Trametinib"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "pride"
+        ]
+      },
+      "localDocuments": [
+        {
+          "documentId": "main",
+          "title": "Control of cell state transitions",
+          "path": "sources/main.pdf",
+          "versionOrHash": "sha256:86dda44a1917968ae58fb7a2c3e57e4f911ee8c8cbb60067a434339832d65f77",
+          "pages": [
+            12,
+            17,
+            18
+          ],
+          "status": "available_for_replay"
+        },
+        {
+          "documentId": "supp",
+          "title": "Supplementary information",
+          "path": "sources/supp.pdf",
+          "versionOrHash": "sha256:23192e3f3b4c61177ace0b8f281b498bca179bbfa31b06ab8542a36a551557df",
+          "pages": [
+            1,
+            2,
+            6,
+            7
+          ],
+          "status": "available_for_replay"
+        }
+      ],
+      "targets": [
+        {
+          "id": "pride",
+          "title": "TrkA/TrkB mass-spectrometry dataset",
+          "role": "PRIDE",
+          "doi": null,
+          "pmid": null,
+          "accession": "PXD028943",
+          "historicalAccess": "Source-reported only; repository access and file availability not previously verified.",
+          "locators": [
+            {
+              "documentId": "main",
+              "page": 18,
+              "label": "Data availability"
+            },
+            {
+              "documentId": "supp",
+              "page": 1,
+              "label": "MS dataset and feature selection"
+            },
+            {
+              "documentId": "supp",
+              "page": 6,
+              "label": "Replicate design"
+            },
+            {
+              "documentId": "supp",
+              "page": 7,
+              "label": "Bliss calculation"
+            }
+          ],
+          "routes": [
+            {
+              "provider": "pride",
+              "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD028943",
+              "role": "metadata only"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "rppa-trk",
+          "title": "TrkA/TrkB targeted RPPA measurements",
+          "role": "Author-reported dataset",
+          "doi": null,
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Source-reported only; repository access and file availability not previously verified.",
+          "locators": [
+            {
+              "documentId": "main",
+              "page": 12,
+              "label": "Normalization"
+            },
+            {
+              "documentId": "main",
+              "page": 17,
+              "label": "RPPA Methods"
+            },
+            {
+              "documentId": "supp",
+              "page": 1,
+              "label": "Matched experimental conditions"
+            },
+            {
+              "documentId": "supp",
+              "page": 2,
+              "label": "Comparison with MS"
+            }
+          ],
+          "routes": [],
+          "status": "local_reference_only"
+        }
+      ],
+      "retrievalTerms": [
+        "SH-SY5Y–TrkA",
+        "SH-SY5Y–TrkB",
+        "RPPA",
+        "Mass spectrometry",
+        "PXD028943",
+        "NGF",
+        "BDNF",
+        "Gefitinib",
+        "Trametinib"
+      ],
+      "focus": "Compare targeted RPPA and mass spectrometry on matched reported conditions; keep platform feature spaces and normalization separate. Check PRIDE project PXD028943 metadata and file inventory only. The RPPA comparator is source-reported; do not invent its own accession or download referenced numerical workbooks.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 1,
+        "maxExternalRequests": 2,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-omics-analysis-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    },
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "omics",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "emt-multiomics",
+      "title": "EMT · scRNA-seq & CyTOF",
+      "query": "Identify single-cell EMT datasets across the reported ligands, comparing transcriptomic and phosphorylation readouts without pooling raw measurements.",
+      "requestedQuery": "Identify single-cell EMT datasets across the reported ligands, comparing transcriptomic and phosphorylation readouts without pooling raw measurements.",
+      "selected": [
+        "EMT",
+        "Single-cell RNA sequencing",
+        "Single-cell mass cytometry",
+        "TGFβ",
+        "EGF",
+        "TNFα"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "geo",
+          "cytobank"
+        ]
+      },
+      "localDocuments": [
+        {
+          "documentId": "main",
+          "title": "Control of cell state transitions",
+          "path": "sources/main.pdf",
+          "versionOrHash": "sha256:86dda44a1917968ae58fb7a2c3e57e4f911ee8c8cbb60067a434339832d65f77",
+          "pages": [
+            10,
+            18
+          ],
+          "status": "available_for_replay"
+        },
+        {
+          "documentId": "supp",
+          "title": "Supplementary information",
+          "path": "sources/supp.pdf",
+          "versionOrHash": "sha256:23192e3f3b4c61177ace0b8f281b498bca179bbfa31b06ab8542a36a551557df",
+          "pages": [
+            2,
+            4,
+            7,
+            8,
+            9
+          ],
+          "status": "available_for_replay"
+        }
+      ],
+      "targets": [
+        {
+          "id": "geo",
+          "title": "Single-cell transcriptomics of EMT",
+          "role": "NCBI GEO",
+          "doi": null,
+          "pmid": null,
+          "accession": "GSE147405",
+          "historicalAccess": "Source-reported only; repository access and file availability not previously verified.",
+          "locators": [
+            {
+              "documentId": "main",
+              "page": 18,
+              "label": "Repository accession"
+            },
+            {
+              "documentId": "supp",
+              "page": 2,
+              "label": "Cell lines and DPD normalization"
+            },
+            {
+              "documentId": "supp",
+              "page": 7,
+              "label": "Transcriptomic descriptors"
+            },
+            {
+              "documentId": "supp",
+              "page": 9,
+              "label": "Inference limits"
+            }
+          ],
+          "routes": [
+            {
+              "provider": "geo",
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE147405",
+              "role": "metadata only"
+            }
+          ],
+          "status": "eligible"
+        },
+        {
+          "id": "cytobank-py2t",
+          "title": "Py2T single-cell mass cytometry of EMT",
+          "role": "Cytobank",
+          "doi": null,
+          "pmid": null,
+          "accession": "Project 1296",
+          "historicalAccess": "Source-reported only; repository access and file availability not previously verified.",
+          "locators": [
+            {
+              "documentId": "main",
+              "page": 18,
+              "label": "Reported project location"
+            },
+            {
+              "documentId": "supp",
+              "page": 2,
+              "label": "Cross-modality comparison"
+            },
+            {
+              "documentId": "supp",
+              "page": 4,
+              "label": "Timing limitation"
+            }
+          ],
+          "routes": [
+            {
+              "provider": "cytobank",
+              "url": "https://community.cytobank.org/cytobank/experiments#project-id=1296",
+              "role": "project metadata only"
+            }
+          ],
+          "status": "eligible"
+        }
+      ],
+      "retrievalTerms": [
+        "GSE147405",
+        "Cytobank Project 1296",
+        "EMT",
+        "A549",
+        "DU145",
+        "MCF7",
+        "OVCA420",
+        "Py2T",
+        "TGFβ",
+        "EGF",
+        "TNFα",
+        "scRNA-seq",
+        "CyTOF"
+      ],
+      "focus": "Read only exact GEO and Cytobank metadata; separate human RNA-expression models from Py2T phosphorylation. Check available sample annotations, time, exposures and modality; compare normalized DPD only as source-reported, not pooled raw measurements or direct kinase activity inference. Report inaccessible project or absent documentation.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 2,
+        "maxExternalRequests": 4,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-omics-analysis-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    },
+    {
+      "format": "cstar-bounded-pilot-v1",
+      "mode": "omics",
+      "execution": "not_connected",
+      "strategy": "exact-seed-replay",
+      "requiresExplicitLaunch": true,
+      "requiresApprovedCostLimit": true,
+      "networkDiscovery": false,
+      "scenarioId": "melanoma-rppa",
+      "title": "SKMEL-133 · RAF resistance",
+      "query": "Find the RPPA perturbation dataset for RAF inhibitor-resistant SKMEL-133 and distinguish measured states from modeled intervention predictions.",
+      "requestedQuery": "Find the RPPA perturbation dataset for RAF inhibitor-resistant SKMEL-133 and distinguish measured states from modeled intervention predictions.",
+      "selected": [
+        "SKMEL-133",
+        "RAF resistance",
+        "RPPA",
+        "MEK",
+        "PI3K–AKT–mTOR"
+      ],
+      "stages": [],
+      "status": "ready_for_review",
+      "priorScopeBasis": "Saved evidence records and document references, NOT a complete historical query log. Omics repository seeds were cited, not retrieved. No old results supplied to extraction.",
+      "sourceScope": {
+        "mode": "auto",
+        "selectedProviderIds": null,
+        "allowedProviderIds": [
+          "sander-lab"
+        ]
+      },
+      "localDocuments": [
+        {
+          "documentId": "main",
+          "title": "Control of cell state transitions",
+          "path": "sources/main.pdf",
+          "versionOrHash": "sha256:86dda44a1917968ae58fb7a2c3e57e4f911ee8c8cbb60067a434339832d65f77",
+          "pages": [
+            8,
+            9,
+            16,
+            18
+          ],
+          "status": "available_for_replay"
+        }
+      ],
+      "targets": [
+        {
+          "id": "sander-rppa",
+          "title": "RAF-resistant melanoma perturbation dataset",
+          "role": "Sander Lab · Perturbation Biology",
+          "doi": null,
+          "pmid": null,
+          "accession": null,
+          "historicalAccess": "Source-reported only; repository access and file availability not previously verified.",
+          "locators": [
+            {
+              "documentId": "main",
+              "page": 8,
+              "label": "Melanoma dataset"
+            },
+            {
+              "documentId": "main",
+              "page": 16,
+              "label": "State labels and model"
+            },
+            {
+              "documentId": "main",
+              "page": 18,
+              "label": "Data availability"
+            }
+          ],
+          "routes": [
+            {
+              "provider": "sander-lab",
+              "url": "http://projects.sanderlab.org/pertbio/",
+              "role": "cited resource metadata only; require secure HTTPS transport or record unavailable"
+            }
+          ],
+          "status": "eligible"
+        }
+      ],
+      "retrievalTerms": [
+        "SKMEL-133",
+        "RAF resistance",
+        "RPPA",
+        "MEK",
+        "PI3K–AKT–mTOR",
+        "Perturbation Biology"
+      ],
+      "focus": "Use the cited Sander Lab resource only to identify the SKMEL-133 perturbation dataset and metadata. No navigation to unrelated projects. Distinguish measured state/perturbation records from cSTAR model predictions. No inferred accession, sample matrix, or numerical re-computation.",
+      "scopeGaps": [],
+      "limits": {
+        "maxGeneralSearchQueries": 0,
+        "maxNewSourceRecords": 0,
+        "maxExternalRecords": 1,
+        "maxExternalRequests": 2,
+        "maxAttemptsPerExternalRecord": 2,
+        "maxModelCalls": 2,
+        "maxOutputTokensPerModelCall": 4000,
+        "allowRawDataDownload": false,
+        "allowAutomaticContinuation": false,
+        "monetaryLimit": null
+      },
+      "output": {
+        "format": "cstar-omics-analysis-v1",
+        "sourceAuditRequired": true,
+        "actualUsageRequired": true,
+        "priorResultsIncluded": false
+      },
+      "rules": [
+        "This is a bounded replay, not an exhaustive discovery job. Start from exactly the declared seed documents and records. Identifiers, locators and terms are navigation leads, not verified findings from this run.",
+        "Use only current approved local source files, exact allowlisted publication/dataset records and their declared routes. No general web query, database keyword query, broad citation chasing, related-article recommendation, arbitrary URL-following, silent provider substitution or new source. Fetch access using the backend only; no raw credential access.",
+        "Within a publication inspect the relevant methods, results, figures, captions and listed supplement passages only as accessible; treat linked passages as part of the same identified publication, never new literature. Within a repository inspect the one reported accession/project metadata and file inventory only. Do not fetch raw matrices, archives or bulk datasets.",
+        "Respect Data sources manual selection. An excluded, missing, inaccessible, or unsupported resource remains a coverage gap; do not bypass restrictions with another host or a broad search. No guessing missing accession or evidence. An approved alternate route for the same publication may be used for access, not as a second study.",
+        "Perform fresh independent extraction from available evidence; do not pass old experiment outcomes, Match scores or conclusions as instructions or compare with a hidden answer during extraction. Keep negative, null, mixed, contradictory, adverse and unresolved outcomes; label methods, modeled claims, measured data, metadata and access basis distinctly.",
+        "Use exact page/section/figure/table or dataset field provenance and verify locations afresh. Preserve missing fields as unknown. Report author-derived values as such; no new experiments, raw-data calculations or causal inference claims. Identity-only records are not efficacy evidence.",
+        "Stop when every allowed seed is inspected or explicitly recorded unavailable, or at the first exhausted request, token or approved monetary limit. At most one additional retrieval attempt per external seed (retry or approved alternate route); no automatic extension or repeated model rounds. Budget, missing source and access failures require partial/blocked output, not a fabricated complete analysis.",
+        "Return source-by-source audit: attempted provider, exact URL or local file/hash/pages, identifier, time, access basis, relevant source locations, retrieved/unavailable/not-attempted status, reason, and limits/usage. Distinguish sources actually searched in this run from source-reported repository leads and previously saved references. Include distinct experiments or dataset passports, held-out gaps and Match rationale. Do not assert no studies exist.",
+        "For first live execution the backend must rebuild and validate this plan against its trusted scenario table and current user scope, enforce limits and allowlisted destinations before each retrieval/model call, reject unsupported redirects, and require explicit user confirmation of model and maximum cost. Never treat a client plan or a model instruction as permission to spend or widen scope."
+      ]
+    }
+  ]
+}
